@@ -40,3 +40,10 @@ models:
     name: cross-encoder/nli-deberta-v3-xsmall
     revision: a150876415327c80daeff35ca6f68f5ed8cf5c24
     max_tokens: 512
+
+# M1: values tried for the logistic regression's regularisation strength.
+m1:
+  c_values: [0.01, 0.1, 1, 10]
+
+evaluation:
+  bootstrap_samples: 1000

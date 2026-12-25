@@ -1,0 +1,51 @@
+"""Check the metrics against values worked out by hand."""
+
+import numpy as np
+import pandas as pd
+import pytest
+
+from src.evaluation import (
+    best_f1_threshold, bootstrap_intervals, compute_metrics, to_answer_level,
+)
+
+
+def test_metrics_match_hand_calculation():
+    # Threshold 0.5 flags items 0, 1 and 2: two are right, and item 3 is missed.
+    metrics = compute_metrics([1, 1, 0, 1, 0, 0], [0.9, 0.8, 0.7, 0.2, 0.1, 0.0], 0.5)
+    assert metrics["confusion_matrix"] == {"tn": 2, "fp": 1, "fn": 1, "tp": 2}
+    assert metrics["precision"] == pytest.approx(2 / 3)
+    assert metrics["recall"] == pytest.approx(2 / 3)
+    assert metrics["f1"] == pytest.approx(2 / 3)
+    # 8 of the 9 (positive, negative) pairs are in the right order.
+    assert metrics["auroc"] == pytest.approx(8 / 9)
+
+
+def test_constant_scores_have_no_skill():
+    metrics = compute_metrics([1, 0, 0, 0], [0.0] * 4, 0.5)
+    assert metrics["f1"] == 0
+    assert metrics["auroc"] == 0.5
+    assert metrics["pr_auc"] == 0.25  # the positive rate
+
+
+def test_best_threshold_separates_the_classes():
+    assert best_f1_threshold([0, 0, 1, 1], [0.1, 0.3, 0.6, 0.9]) == 0.6
+
+
+def test_answer_takes_its_highest_sentence_score():
+    sentences = pd.DataFrame(
+        {"response_id": ["a", "a", "b"], "source_id": ["s", "s", "t"], "label": [0, 1, 0]}
+    )
+    answers = to_answer_level(sentences, [0.2, 0.7, 0.4])
+    assert answers["score"].tolist() == [0.7, 0.4]
+    assert answers["label"].tolist() == [1, 0]
+
+
+def test_bootstrap_is_reproducible_and_surrounds_the_score():
+    rng = np.random.default_rng(0)
+    labels = np.tile([0, 0, 1], 60)
+    scores = labels * 0.3 + rng.random(180)
+    groups = np.repeat(np.arange(30), 6)
+    first = bootstrap_intervals(labels, scores, groups, 0.6, 50, seed=1)
+    assert first == bootstrap_intervals(labels, scores, groups, 0.6, 50, seed=1)
+    low, high = first["auroc"]
+    assert low < compute_metrics(labels, scores, 0.6)["auroc"] < high
