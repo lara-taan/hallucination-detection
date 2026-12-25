@@ -1,6 +1,9 @@
 """Shared chart style, so every figure in the project looks the same."""
 
 import matplotlib.pyplot as plt
+from sklearn.metrics import precision_recall_curve
+
+from src.evaluation import to_answer_level
 
 # Colour-blind-safe pair, always used in this order.
 BLUE, ORANGE = "#257de0", "#f47230"
@@ -66,6 +69,41 @@ def histogram(ax, values, bins, title, unit):
     ax.grid(axis="y")
     ax.spines["left"].set_visible(False)
     ax.yaxis.set_major_formatter("{x:,.0f}")
+
+
+def plot_precision_recall(sentences, methods):
+    """Draw precision against recall, with the no-skill level for reference.
+
+    `methods` maps a name to (sentence scores, report from `evaluate`). The dot
+    on each curve is the chosen threshold.
+    """
+    figure, axes = plt.subplots(1, 2, figsize=(9, 3.8), layout="constrained", sharey=True)
+    for (name, (scores, report)), color in zip(methods.items(), (BLUE, ORANGE), strict=False):
+        answers = to_answer_level(sentences, scores)
+        data = {
+            "sentence": (sentences["label"], scores),
+            "answer": (answers["label"], answers["score"]),
+        }
+        for ax, (level, (labels, values)) in zip(axes, data.items()):
+            precision, recall, _ = precision_recall_curve(labels, values)
+            chosen = report[level]
+            # Skip the artificial last point (recall 0, precision 1).
+            ax.plot(recall[:-1], precision[:-1], color=color, linewidth=2,
+                    label=f"{name} (best F1 {chosen['f1']:.2f})")
+            ax.plot(chosen["recall"], chosen["precision"], "o", color=color, markersize=9,
+                    markeredgecolor="white", markeredgewidth=2, zorder=3)
+    for ax, title, labels in zip(
+        axes, ("Sentences", "Answers"), (sentences["label"], answers["label"])
+    ):
+        rate = labels.mean()
+        ax.axhline(rate, color=MUTED, linewidth=1.5, linestyle=(0, (4, 3)))
+        ax.annotate(f"no skill: {rate:.2f}", (1, rate), xytext=(0, -5),
+                    textcoords="offset points", ha="right", va="top", color=INK)
+        ax.set(title=f"{title} (validation)", xlabel="recall", xlim=(0, 1), ylim=(0, 1))
+        ax.legend(loc="upper right")
+        ax.grid()
+    axes[0].set_ylabel("precision")
+    return figure
 
 
 def save_figure(figure, path):

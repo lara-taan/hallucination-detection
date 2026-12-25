@@ -83,3 +83,73 @@ def to_answer_level(sentences, scores):
     return table.groupby("response_id", sort=False).agg(
         source_id=("source_id", "first"), label=("label", "max"), score=("score", "max")
     )
+
+
+def evaluate(sentences, scores, config, threshold=None):
+    """Score one method at sentence and answer level.
+
+    Without a given threshold, each level gets the one with the best F1, plus
+    95% intervals. (M0 has a fixed threshold and constant scores, so intervals
+    would say nothing about it.)
+    """
+    answers = to_answer_level(sentences, scores)
+    levels = {
+        "sentence": (sentences["label"], scores, sentences["source_id"]),
+        "answer": (answers["label"], answers["score"], answers["source_id"]),
+    }
+    report = {}
+    for level, (labels, values, groups) in levels.items():
+        chosen = best_f1_threshold(labels, values) if threshold is None else threshold
+        report[level] = compute_metrics(labels, values, chosen)
+        if threshold is None:
+            report[level]["ci95"] = bootstrap_intervals(
+                labels, values, groups, chosen,
+                config["evaluation"]["bootstrap_samples"], config["seed"],
+            )
+    return report
+
+
+def recall_by_type(sentences, scores, threshold):
+    """Share of unsupported sentences found, for each type of hallucination."""
+    table = sentences.assign(found=np.asarray(scores) >= threshold)
+    by_type = table[table["label"] == 1].explode("label_types").groupby("label_types")
+    return {
+        name: {"sentences": len(group), "recall": float(group["found"].mean())}
+        for name, group in by_type
+    }
+
+
+def compare_rankings(sentences, scores_a, scores_b, n_samples, seed):
+    """Measure how much better method B ranks than method A, with 95% intervals.
+
+    Both methods are scored on the same redrawn questions, so luck in the draw
+    affects both equally. If an interval excludes 0, the gap is unlikely to be
+    chance.
+    """
+    metrics = {"auroc": roc_auc_score, "pr_auc": average_precision_score}
+    a, b = to_answer_level(sentences, scores_a), to_answer_level(sentences, scores_b)
+    levels = {
+        "sentence": (sentences["label"], scores_a, scores_b, sentences["source_id"]),
+        "answer": (a["label"], a["score"], b["score"], a["source_id"]),
+    }
+    report = {}
+    for level, columns in levels.items():
+        labels, first, second, groups = map(np.asarray, columns)
+        rows_of = list(pd.Series(range(len(labels))).groupby(groups).indices.values())
+        rng = np.random.default_rng(seed)
+        samples = {name: [] for name in metrics}
+        for _ in range(n_samples):
+            drawn = rng.integers(len(rows_of), size=len(rows_of))
+            rows = np.concatenate([rows_of[i] for i in drawn])
+            for name, metric in metrics.items():
+                samples[name].append(
+                    metric(labels[rows], second[rows]) - metric(labels[rows], first[rows])
+                )
+        report[level] = {
+            name: {
+                "difference": float(metric(labels, second) - metric(labels, first)),
+                "ci95": np.percentile(samples[name], [2.5, 97.5]).tolist(),
+            }
+            for name, metric in metrics.items()
+        }
+    return report
