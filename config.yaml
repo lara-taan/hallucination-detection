@@ -1,0 +1,12 @@
+# Central configuration: every script reads its settings from here.
+# Sections are added as each milestone needs them.
+
+# Fixed random seed, so splits and models are reproducible.
+seed: 42
+
+# Paths are relative to the project root.
+paths:
+  raw_data: data/raw              # downloaded RAGTruth files (not committed)
+  processed_data: data/processed  # cleaned, split data (not committed)
+  cache: data/cache               # embeddings and NLI scores (not committed)
+  results: results                # metrics and figures (committed)
