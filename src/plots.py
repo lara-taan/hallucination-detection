@@ -5,8 +5,8 @@ from sklearn.metrics import precision_recall_curve
 
 from src.evaluation import to_answer_level
 
-# Colour-blind-safe pair, always used in this order.
-BLUE, ORANGE = "#257de0", "#f47230"
+# Colour-blind-safe colours, always used in this order.
+BLUE, ORANGE, AQUA = "#257de0", "#f47230", "#00b894"
 INK, MUTED, GRID, BASELINE = "#191919", "#666666", "#e7e7e7", "#c2c2c2"
 
 
@@ -78,7 +78,7 @@ def plot_precision_recall(sentences, methods):
     on each curve is the chosen threshold.
     """
     figure, axes = plt.subplots(1, 2, figsize=(9, 3.8), layout="constrained", sharey=True)
-    for (name, (scores, report)), color in zip(methods.items(), (BLUE, ORANGE), strict=False):
+    for (name, (scores, report)), color in zip(methods.items(), (BLUE, ORANGE, AQUA), strict=False):
         answers = to_answer_level(sentences, scores)
         data = {
             "sentence": (sentences["label"], scores),

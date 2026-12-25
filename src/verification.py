@@ -1,0 +1,77 @@
+"""Check each sentence against its retrieved evidence with the NLI model (M3)."""
+
+import hashlib
+
+import numpy as np
+
+from src.features import clean_sentence
+
+LABELS = ["entailment", "neutral", "contradiction"]
+
+
+def cached_nli(premises, hypotheses, settings, cache_dir, make_model, block_size=1000):
+    """Return NLI probabilities for each pair, saving progress block by block.
+
+    NLI is slow on a CPU. Each finished block is written to disk, so a stopped
+    run continues where it left off. As in `cached_embeddings`, the folder name
+    is a fingerprint of the model version and the exact texts.
+    """
+    fingerprint = hashlib.sha256(f"{settings['revision']} {block_size}".encode())
+    for premise, hypothesis in zip(premises, hypotheses, strict=True):
+        fingerprint.update(f"{premise}\0{hypothesis}\0".encode())
+    folder = cache_dir / f"nli_{fingerprint.hexdigest()[:16]}"
+    folder.mkdir(parents=True, exist_ok=True)
+
+    blocks = []
+    n_blocks = -(-len(premises) // block_size)  # division rounded up
+    for number in range(n_blocks):
+        path = folder / f"{number:04d}.npy"
+        if not path.exists():
+            rows = slice(number * block_size, (number + 1) * block_size)
+            result = make_model().predict(premises[rows], hypotheses[rows])
+            # Write under another name first: a crash cannot leave half a file.
+            partial = path.with_suffix(".partial")
+            with open(partial, "wb") as file:
+                np.save(file, result[LABELS].to_numpy())
+            partial.replace(path)
+            print(f"NLI block {number + 1}/{n_blocks} done", flush=True)
+        blocks.append(np.load(path))
+    return np.concatenate(blocks)
+
+
+def verify(sentences, chunks, positions, settings, cache_dir, make_model):
+    """Score every sentence (hypothesis) against its retrieved chunks (premises).
+
+    `positions` comes from `retrieve`. Returns an array of shape (sentences,
+    top_k, 3) with the probabilities in the order of LABELS, and NaN where a
+    source had fewer chunks than top_k.
+    """
+    texts = [clean_sentence(text) for text in sentences["text"]]
+    chunk_texts = chunks["text"].tolist()
+    rows, places = np.nonzero(positions >= 0)
+    pairs = [(chunk_texts[positions[r, p]], texts[r]) for r, p in zip(rows, places)]
+    # Several answers to one question may share a sentence: score it only once.
+    # Similar lengths go together, so that a block wastes little time on padding.
+    unique = sorted(set(pairs), key=lambda pair: (len(pair[0]) + len(pair[1]), pair))
+    results = cached_nli(
+        [premise for premise, _ in unique], [hypothesis for _, hypothesis in unique],
+        settings, cache_dir, make_model,
+    )
+    index = {pair: i for i, pair in enumerate(unique)}
+    probabilities = np.full((*positions.shape, len(LABELS)), np.nan, dtype=np.float32)
+    probabilities[rows, places] = results[[index[pair] for pair in pairs]]
+    return probabilities
+
+
+def nli_scores(probabilities, top_k):
+    """Turn NLI probabilities into two possible "unsupported" scores.
+
+    - not_supported: 1 minus the best entailment. One chunk that proves the
+      sentence is enough to support it.
+    - contradicted: the highest contradiction found in any chunk.
+    """
+    best = np.nanmax(probabilities[:, :top_k], axis=1)
+    return {
+        "not_supported": 1 - best[:, LABELS.index("entailment")],
+        "contradicted": best[:, LABELS.index("contradiction")],
+    }

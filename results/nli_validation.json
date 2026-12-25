@@ -1,0 +1,273 @@
+{
+  "split": "validation",
+  "note": "The settings and thresholds were chosen on this same split, so the scores are slightly optimistic. The test split was not used.",
+  "settings_tried": [
+    {
+      "chunk_max_words": 50,
+      "top_k": 1,
+      "score": "not_supported",
+      "sentence_auroc": 0.7531631017039734,
+      "sentence_pr_auc": 0.19938511306413192
+    },
+    {
+      "chunk_max_words": 50,
+      "top_k": 1,
+      "score": "contradicted",
+      "sentence_auroc": 0.5629542513716441,
+      "sentence_pr_auc": 0.10965670710002248
+    },
+    {
+      "chunk_max_words": 50,
+      "top_k": 3,
+      "score": "not_supported",
+      "sentence_auroc": 0.7820439257537656,
+      "sentence_pr_auc": 0.2543757427544903
+    },
+    {
+      "chunk_max_words": 50,
+      "top_k": 3,
+      "score": "contradicted",
+      "sentence_auroc": 0.4419450693313779,
+      "sentence_pr_auc": 0.08421203956761668
+    },
+    {
+      "chunk_max_words": 50,
+      "top_k": 5,
+      "score": "not_supported",
+      "sentence_auroc": 0.7851217528320152,
+      "sentence_pr_auc": 0.2644929652274412
+    },
+    {
+      "chunk_max_words": 50,
+      "top_k": 5,
+      "score": "contradicted",
+      "sentence_auroc": 0.42849515488219675,
+      "sentence_pr_auc": 0.08179597456019216
+    },
+    {
+      "chunk_max_words": 120,
+      "top_k": 1,
+      "score": "not_supported",
+      "sentence_auroc": 0.7427594247449701,
+      "sentence_pr_auc": 0.18961431257350822
+    },
+    {
+      "chunk_max_words": 120,
+      "top_k": 1,
+      "score": "contradicted",
+      "sentence_auroc": 0.5347853150880157,
+      "sentence_pr_auc": 0.10381470642828441
+    },
+    {
+      "chunk_max_words": 120,
+      "top_k": 3,
+      "score": "not_supported",
+      "sentence_auroc": 0.7747394808397928,
+      "sentence_pr_auc": 0.2615692189217828
+    },
+    {
+      "chunk_max_words": 120,
+      "top_k": 3,
+      "score": "contradicted",
+      "sentence_auroc": 0.444881347435754,
+      "sentence_pr_auc": 0.08686504975890172
+    },
+    {
+      "chunk_max_words": 120,
+      "top_k": 5,
+      "score": "not_supported",
+      "sentence_auroc": 0.7760779817463966,
+      "sentence_pr_auc": 0.26621859626108596
+    },
+    {
+      "chunk_max_words": 120,
+      "top_k": 5,
+      "score": "contradicted",
+      "sentence_auroc": 0.4352895056281253,
+      "sentence_pr_auc": 0.08524354484385482
+    }
+  ],
+  "M3": {
+    "chosen": {
+      "chunk_max_words": 120,
+      "top_k": 5,
+      "score": "not_supported"
+    },
+    "sentence": {
+      "precision": 0.2493321460373998,
+      "recall": 0.5100182149362478,
+      "f1": 0.3349282296650718,
+      "macro_f1": 0.6117415251352017,
+      "accuracy": 0.8090987124463519,
+      "auroc": 0.7760779817463966,
+      "pr_auc": 0.26621859626108596,
+      "threshold": 0.9874320030212402,
+      "confusion_matrix": {
+        "tn": 4433,
+        "fp": 843,
+        "fn": 269,
+        "tp": 280
+      },
+      "ci95": {
+        "precision": [
+          0.20020173924134402,
+          0.2945628725508495
+        ],
+        "recall": [
+          0.42890705679862307,
+          0.577203154645598
+        ],
+        "f1": [
+          0.27903225873452514,
+          0.3848334241381867
+        ],
+        "macro_f1": [
+          0.5829549858557861,
+          0.6373077852743946
+        ],
+        "auroc": [
+          0.747748353704777,
+          0.8012477888896302
+        ],
+        "pr_auc": [
+          0.19990676507404992,
+          0.3429312587017869
+        ]
+      }
+    },
+    "answer": {
+      "precision": 0.3942652329749104,
+      "recall": 0.859375,
+      "f1": 0.5405405405405406,
+      "macro_f1": 0.5683264257778297,
+      "accuracy": 0.5701149425287356,
+      "auroc": 0.7036403196254072,
+      "pr_auc": 0.4674323862955532,
+      "threshold": 0.9779179096221924,
+      "confusion_matrix": {
+        "tn": 276,
+        "fp": 338,
+        "fn": 36,
+        "tp": 220
+      },
+      "ci95": {
+        "precision": [
+          0.3462537537537537,
+          0.44129048035298035
+        ],
+        "recall": [
+          0.8163046334413594,
+          0.9019607843137255
+        ],
+        "f1": [
+          0.4900581592800136,
+          0.5856984757580671
+        ],
+        "macro_f1": [
+          0.5278959857472846,
+          0.6061661280116469
+        ],
+        "auroc": [
+          0.6618490943927124,
+          0.7438941314055549
+        ],
+        "pr_auc": [
+          0.3938238272493882,
+          0.5438391417615549
+        ]
+      }
+    },
+    "sentence_recall_by_type": {
+      "Evident Baseless Info": {
+        "sentences": 332,
+        "recall": 0.5692771084337349
+      },
+      "Evident Conflict": {
+        "sentences": 72,
+        "recall": 0.2916666666666667
+      },
+      "Subtle Baseless Info": {
+        "sentences": 142,
+        "recall": 0.4788732394366197
+      },
+      "Subtle Conflict": {
+        "sentences": 8,
+        "recall": 0.375
+      }
+    }
+  },
+  "M3_minus_M1": {
+    "sentence": {
+      "auroc": {
+        "difference": -0.03748769214410119,
+        "ci95": [
+          -0.06663812387160026,
+          -0.009147088926832308
+        ]
+      },
+      "pr_auc": {
+        "difference": -0.06980396857186466,
+        "ci95": [
+          -0.1366246650545151,
+          -0.004881417528861066
+        ]
+      }
+    },
+    "answer": {
+      "auroc": {
+        "difference": -0.0689510382736156,
+        "ci95": [
+          -0.11221127068385578,
+          -0.02445849618621846
+        ]
+      },
+      "pr_auc": {
+        "difference": -0.13194619972669502,
+        "ci95": [
+          -0.2103975326091656,
+          -0.05718333335355417
+        ]
+      }
+    }
+  },
+  "M3_minus_M2": {
+    "sentence": {
+      "auroc": {
+        "difference": 0.14543207651654178,
+        "ci95": [
+          0.10770197216909175,
+          0.18562281605677167
+        ]
+      },
+      "pr_auc": {
+        "difference": 0.14357287823148715,
+        "ci95": [
+          0.0915861899789993,
+          0.205519460599883
+        ]
+      }
+    },
+    "answer": {
+      "auroc": {
+        "difference": 0.12274150040716625,
+        "ci95": [
+          0.0758973873158867,
+          0.16753017907436862
+        ]
+      },
+      "pr_auc": {
+        "difference": 0.1332253136701771,
+        "ci95": [
+          0.06804240697545441,
+          0.19510727817248097
+        ]
+      }
+    }
+  },
+  "precision_in_top_200_sentences": {
+    "M1": 0.495,
+    "M2": 0.015,
+    "M3": 0.38
+  },
+  "rank_correlation_of_M1_and_M3": 0.42383406549885516
+}
