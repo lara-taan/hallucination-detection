@@ -1,0 +1,163 @@
+{
+  "class_balance": {
+    "train": {
+      "answers": 3995,
+      "hallucinated_answers_pct": 32.14,
+      "sentences": 29071,
+      "unsupported_sentences_pct": 10.27
+    },
+    "validation": {
+      "answers": 870,
+      "hallucinated_answers_pct": 29.43,
+      "sentences": 5825,
+      "unsupported_sentences_pct": 9.42
+    },
+    "test": {
+      "answers": 875,
+      "hallucinated_answers_pct": 18.29,
+      "sentences": 5612,
+      "unsupported_sentences_pct": 6.47
+    }
+  },
+  "train_and_validation_only": {
+    "length_in_words": {
+      "passages": {
+        "count": 2502.0,
+        "mean": 77.5,
+        "std": 32.6,
+        "min": 14.0,
+        "50%": 71.0,
+        "95%": 134.0,
+        "max": 209.0
+      },
+      "answers": {
+        "count": 4865.0,
+        "mean": 121.9,
+        "std": 59.4,
+        "min": 1.0,
+        "50%": 115.0,
+        "95%": 231.0,
+        "max": 381.0
+      },
+      "sentences": {
+        "count": 34896.0,
+        "mean": 17.0,
+        "std": 8.6,
+        "min": 1.0,
+        "50%": 16.0,
+        "95%": 32.0,
+        "max": 90.0
+      },
+      "supported_sentences": {
+        "count": 31361.0,
+        "mean": 16.8,
+        "std": 8.5,
+        "min": 1.0,
+        "50%": 16.0,
+        "95%": 32.0,
+        "max": 90.0
+      },
+      "unsupported_sentences": {
+        "count": 3535.0,
+        "mean": 19.1,
+        "std": 8.8,
+        "min": 1.0,
+        "50%": 18.0,
+        "95%": 34.0,
+        "max": 69.0
+      }
+    },
+    "rate_by_answer_length": {
+      "shortest": {
+        "min_words": 1,
+        "max_words": 81,
+        "answers": 1221,
+        "hallucinated_answers_pct": 16.13
+      },
+      "short": {
+        "min_words": 82,
+        "max_words": 115,
+        "answers": 1227,
+        "hallucinated_answers_pct": 22.58
+      },
+      "long": {
+        "min_words": 116,
+        "max_words": 156,
+        "answers": 1206,
+        "hallucinated_answers_pct": 33.75
+      },
+      "longest": {
+        "min_words": 157,
+        "max_words": 381,
+        "answers": 1211,
+        "hallucinated_answers_pct": 54.42
+      }
+    },
+    "per_llm": {
+      "llama-2-7b-chat": {
+        "answers": 818,
+        "hallucinated_answers_pct": 54.03,
+        "unsupported_sentences_pct": 14.13,
+        "median_words": 170.0,
+        "median_sentences": 9.0
+      },
+      "llama-2-13b-chat": {
+        "answers": 829,
+        "hallucinated_answers_pct": 43.31,
+        "unsupported_sentences_pct": 11.36,
+        "median_words": 140.0,
+        "median_sentences": 8.0
+      },
+      "mistral-7B-instruct": {
+        "answers": 799,
+        "hallucinated_answers_pct": 43.3,
+        "unsupported_sentences_pct": 14.86,
+        "median_words": 98.0,
+        "median_sentences": 5.0
+      },
+      "llama-2-70b-chat": {
+        "answers": 828,
+        "hallucinated_answers_pct": 34.06,
+        "unsupported_sentences_pct": 10.1,
+        "median_words": 130.0,
+        "median_sentences": 8.0
+      },
+      "gpt-3.5-turbo-0613": {
+        "answers": 784,
+        "hallucinated_answers_pct": 8.93,
+        "unsupported_sentences_pct": 2.75,
+        "median_words": 75.0,
+        "median_sentences": 4.0
+      },
+      "gpt-4-0613": {
+        "answers": 807,
+        "hallucinated_answers_pct": 5.08,
+        "unsupported_sentences_pct": 1.16,
+        "median_words": 100.0,
+        "median_sentences": 5.0
+      }
+    },
+    "label_types": {
+      "Evident Baseless Info": {
+        "not_known_true": 1364,
+        "implicit_true": 9,
+        "total": 1373
+      },
+      "Subtle Baseless Info": {
+        "not_known_true": 53,
+        "implicit_true": 777,
+        "total": 830
+      },
+      "Evident Conflict": {
+        "not_known_true": 380,
+        "implicit_true": 0,
+        "total": 380
+      },
+      "Subtle Conflict": {
+        "not_known_true": 49,
+        "implicit_true": 0,
+        "total": 49
+      }
+    }
+  }
+}
