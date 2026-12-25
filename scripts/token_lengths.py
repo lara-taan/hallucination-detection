@@ -18,8 +18,9 @@ from src.data import get_passages, load_jsonl
 
 def count_tokens(tokenizer, texts):
     """Return the token count of each text (or pair), without any truncation."""
-    encodings = tokenizer.encode_batch(texts, truncation=None, padding=None)
-    return np.array([len(encoding.ids) for encoding in encodings])
+    tokenizer.no_truncation()
+    tokenizer.no_padding()
+    return np.array([len(encoding.ids) for encoding in tokenizer.encode_batch(texts)])
 
 
 def summarise(lengths, limit):
@@ -60,9 +61,7 @@ def main():
     report = {}
     for role, model in config["models"].items():
         limit = model["max_tokens"]
-        tokenizer = Tokenizer.from_pretrained(
-            model["name"], revision=model["revision"]
-        ).compile()
+        tokenizer = Tokenizer.from_pretrained(model["name"], revision=model["revision"])
         lengths = {name: count_tokens(tokenizer, rows) for name, rows in texts.items()}
         report[role] = {"model": model["name"], "max_tokens": limit}
         report[role].update(

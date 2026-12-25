@@ -1,0 +1,50 @@
+{
+  "computer": {
+    "processor": "Intel64 Family 6 Model 78 Stepping 3, GenuineIntel",
+    "logical_cores": 4,
+    "torch_threads": 2
+  },
+  "embedding_sentences_per_second": 75.7,
+  "nli": {
+    "chunks_50_words": {
+      "pairs_per_second": 11.1,
+      "estimated_hours": {
+        "train": {
+          "top_1": 0.73,
+          "top_3": 2.18,
+          "top_5": 3.64
+        },
+        "validation": {
+          "top_1": 0.15,
+          "top_3": 0.44,
+          "top_5": 0.73
+        },
+        "test": {
+          "top_1": 0.14,
+          "top_3": 0.42,
+          "top_5": 0.7
+        }
+      }
+    },
+    "chunks_120_words": {
+      "pairs_per_second": 6.6,
+      "estimated_hours": {
+        "train": {
+          "top_1": 1.22,
+          "top_3": 3.66,
+          "top_5": 6.1
+        },
+        "validation": {
+          "top_1": 0.24,
+          "top_3": 0.73,
+          "top_5": 1.22
+        },
+        "test": {
+          "top_1": 0.24,
+          "top_3": 0.71,
+          "top_5": 1.18
+        }
+      }
+    }
+  }
+}
