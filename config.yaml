@@ -21,3 +21,22 @@ dataset:
     dataset/response.jsonl: f9ae5913fb9976684f3e13be3cd3465062db54cc
     dataset/source_info.jsonl: 119277774009f110aa58596b93f9512f62594a89
     LICENSE: 71ba6fcf69d6c0d3c246115c237d63ab98a5baad
+
+preprocessing:
+  # QA questions moved from train to validation (same size as the test split).
+  validation_sources: 150
+  # Passages of two questions count as near-duplicates from this similarity up.
+  near_duplicate_threshold: 0.3
+  # Two chunk sizes to compare on validation, in words.
+  chunk_max_words: [50, 120]
+
+# Pretrained models, pinned to one revision. max_tokens is the input limit.
+models:
+  embedding:
+    name: sentence-transformers/all-MiniLM-L6-v2
+    revision: 1110a243fdf4706b3f48f1d95db1a4f5529b4d41
+    max_tokens: 256
+  nli:
+    name: cross-encoder/nli-deberta-v3-xsmall
+    revision: a150876415327c80daeff35ca6f68f5ed8cf5c24
+    max_tokens: 512

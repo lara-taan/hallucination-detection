@@ -1,0 +1,93 @@
+{
+  "quality_removed": {
+    "qa_official_splits": {
+      "test": {
+        "incorrect_refusal": 24,
+        "truncated": 1
+      },
+      "train": {
+        "incorrect_refusal": 119,
+        "truncated": 23
+      }
+    },
+    "summary": {
+      "test": {}
+    }
+  },
+  "near_duplicates": {
+    "threshold": 0.3,
+    "passage_pairs": 26,
+    "passage_pairs_across_official_train_and_test": 6,
+    "train_sources_removed": [
+      "12310",
+      "12429",
+      "15203",
+      "15419",
+      "15522"
+    ],
+    "pairs_across_final_splits": 0
+  },
+  "passages_per_qa_source": {
+    "3": 984
+  },
+  "qa": {
+    "splits": {
+      "test": {
+        "sources": 150,
+        "responses": 875,
+        "hallucinated_responses": 160,
+        "hallucinated_response_rate": 0.1829,
+        "sentences": 5699,
+        "unsupported_sentences": 364,
+        "unsupported_sentence_rate": 0.0639,
+        "responses_only_implicit_true": 26,
+        "sentences_only_implicit_true": 53
+      },
+      "train": {
+        "sources": 684,
+        "responses": 3995,
+        "hallucinated_responses": 1284,
+        "hallucinated_response_rate": 0.3214,
+        "sentences": 29711,
+        "unsupported_sentences": 3066,
+        "unsupported_sentence_rate": 0.1032,
+        "responses_only_implicit_true": 298,
+        "sentences_only_implicit_true": 684
+      },
+      "validation": {
+        "sources": 150,
+        "responses": 870,
+        "hallucinated_responses": 256,
+        "hallucinated_response_rate": 0.2943,
+        "sentences": 5953,
+        "unsupported_sentences": 561,
+        "unsupported_sentence_rate": 0.0942,
+        "responses_only_implicit_true": 62,
+        "sentences_only_implicit_true": 139
+      }
+    },
+    "chunks_by_max_words": {
+      "50": 7148,
+      "120": 3254
+    }
+  },
+  "summary": {
+    "splits": {
+      "test": {
+        "sources": 150,
+        "responses": 900,
+        "hallucinated_responses": 204,
+        "hallucinated_response_rate": 0.2267,
+        "sentences": 4999,
+        "unsupported_sentences": 259,
+        "unsupported_sentence_rate": 0.0518,
+        "responses_only_implicit_true": 8,
+        "sentences_only_implicit_true": 11
+      }
+    },
+    "chunks_by_max_words": {
+      "50": 2676,
+      "120": 939
+    }
+  }
+}

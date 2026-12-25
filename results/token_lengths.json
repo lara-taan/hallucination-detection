@@ -1,0 +1,76 @@
+{
+  "embedding": {
+    "model": "sentence-transformers/all-MiniLM-L6-v2",
+    "max_tokens": 256,
+    "sentences": {
+      "count": 35664,
+      "median": 22.0,
+      "p95": 42.0,
+      "p99": 56.0,
+      "max": 130,
+      "over_limit": 0
+    },
+    "passages": {
+      "count": 2502,
+      "median": 93.0,
+      "p95": 175.94999999999982,
+      "p99": 214.0,
+      "max": 263,
+      "over_limit": 2
+    },
+    "chunks_50_words": {
+      "count": 6050,
+      "median": 52.0,
+      "p95": 70.0,
+      "p99": 81.0,
+      "max": 183,
+      "over_limit": 0
+    },
+    "chunks_120_words": {
+      "count": 2756,
+      "median": 88.0,
+      "p95": 151.25,
+      "p99": 169.0,
+      "max": 195,
+      "over_limit": 0
+    }
+  },
+  "nli": {
+    "model": "cross-encoder/nli-deberta-v3-xsmall",
+    "max_tokens": 512,
+    "sentences": {
+      "count": 35664,
+      "median": 21.0,
+      "p95": 40.0,
+      "p99": 53.0,
+      "max": 111,
+      "over_limit": 0
+    },
+    "passages": {
+      "count": 2502,
+      "median": 89.0,
+      "p95": 168.0,
+      "p99": 204.98999999999978,
+      "max": 259,
+      "over_limit": 0
+    },
+    "chunks_50_words": {
+      "count": 6050,
+      "median": 50.0,
+      "p95": 66.0,
+      "p99": 75.0,
+      "max": 183,
+      "over_limit": 0
+    },
+    "chunks_120_words": {
+      "count": 2756,
+      "median": 84.0,
+      "p95": 144.0,
+      "p99": 160.0,
+      "max": 185,
+      "over_limit": 0
+    },
+    "worst_pair_chunks_50_words": 294,
+    "worst_pair_chunks_120_words": 296
+  }
+}
