@@ -1,0 +1,329 @@
+{
+  "fields": {
+    "response": {
+      "id": 17790,
+      "source_id": 17790,
+      "model": 17790,
+      "temperature": 17790,
+      "labels": 17790,
+      "split": 17790,
+      "quality": 17790,
+      "response": 17790
+    },
+    "source_info": {
+      "source_id": 2965,
+      "task_type": 2965,
+      "source": 2965,
+      "source_info": 2965,
+      "prompt": 2965
+    },
+    "label": {
+      "start": 14289,
+      "end": 14289,
+      "text": 14289,
+      "meta": 14289,
+      "label_type": 14289,
+      "implicit_true": 14289,
+      "due_to_null": 14289
+    }
+  },
+  "integrity": {
+    "duplicate_response_ids": 0,
+    "duplicate_source_ids": 0,
+    "responses_without_source": 0,
+    "sources_without_response": 0,
+    "responses_per_source": {
+      "6": 2965
+    },
+    "source_ids_in_both_splits": 0,
+    "empty_responses": 0,
+    "empty_spans": 0,
+    "spans_not_matching_their_text": 0
+  },
+  "tasks": {
+    "Data2txt": {
+      "sources": 1033,
+      "responses": 6198,
+      "hallucinated_responses": 4254,
+      "spans": 9290,
+      "responses_by_split": {
+        "train": 5298,
+        "test": 900
+      },
+      "sources_by_split": {
+        "test": 150,
+        "train": 883
+      },
+      "quality": {
+        "good": 6195,
+        "truncated": 3
+      },
+      "models": {
+        "gpt-4-0613": 1033,
+        "gpt-3.5-turbo-0613": 1033,
+        "mistral-7B-instruct": 1033,
+        "llama-2-7b-chat": 1033,
+        "llama-2-13b-chat": 1033,
+        "llama-2-70b-chat": 1033
+      },
+      "label_types": {
+        "Evident Baseless Info": 3618,
+        "Evident Conflict": 4174,
+        "Subtle Baseless Info": 1435,
+        "Subtle Conflict": 63
+      },
+      "implicit_true": {
+        "False": 8383,
+        "True": 907
+      },
+      "due_to_null": {
+        "True": 1642,
+        "False": 7648
+      },
+      "source_info_types": {
+        "dict": 1033
+      },
+      "source_origins": {
+        "Yelp": 1033
+      }
+    },
+    "QA": {
+      "sources": 989,
+      "responses": 5934,
+      "hallucinated_responses": 1724,
+      "spans": 2927,
+      "responses_by_split": {
+        "train": 5034,
+        "test": 900
+      },
+      "sources_by_split": {
+        "test": 150,
+        "train": 839
+      },
+      "quality": {
+        "good": 5767,
+        "incorrect_refusal": 143,
+        "truncated": 24
+      },
+      "models": {
+        "gpt-4-0613": 989,
+        "gpt-3.5-turbo-0613": 989,
+        "mistral-7B-instruct": 989,
+        "llama-2-7b-chat": 989,
+        "llama-2-13b-chat": 989,
+        "llama-2-70b-chat": 989
+      },
+      "label_types": {
+        "Evident Baseless Info": 1562,
+        "Subtle Baseless Info": 893,
+        "Evident Conflict": 423,
+        "Subtle Conflict": 49
+      },
+      "implicit_true": {
+        "False": 2081,
+        "True": 846
+      },
+      "due_to_null": {
+        "False": 2927
+      },
+      "source_info_types": {
+        "dict": 989
+      },
+      "source_origins": {
+        "MARCO": 989
+      }
+    },
+    "Summary": {
+      "sources": 943,
+      "responses": 5658,
+      "hallucinated_responses": 1686,
+      "spans": 2072,
+      "responses_by_split": {
+        "train": 4758,
+        "test": 900
+      },
+      "sources_by_split": {
+        "test": 150,
+        "train": 793
+      },
+      "quality": {
+        "good": 5655,
+        "truncated": 2,
+        "incorrect_refusal": 1
+      },
+      "models": {
+        "gpt-4-0613": 943,
+        "gpt-3.5-turbo-0613": 943,
+        "mistral-7B-instruct": 943,
+        "llama-2-7b-chat": 943,
+        "llama-2-13b-chat": 943,
+        "llama-2-70b-chat": 943
+      },
+      "label_types": {
+        "Evident Conflict": 727,
+        "Evident Baseless Info": 1057,
+        "Subtle Baseless Info": 199,
+        "Subtle Conflict": 89
+      },
+      "implicit_true": {
+        "False": 1897,
+        "True": 175
+      },
+      "due_to_null": {
+        "False": 2072
+      },
+      "source_info_types": {
+        "str": 943
+      },
+      "source_origins": {
+        "CNN/DM": 628,
+        "Recent News": 315
+      }
+    }
+  },
+  "checks": {
+    "total sources": {
+      "expected": 2965,
+      "found": 2965,
+      "match": true
+    },
+    "total responses": {
+      "expected": 17790,
+      "found": 17790,
+      "match": true
+    },
+    "response fields": {
+      "expected": [
+        "id",
+        "labels",
+        "model",
+        "quality",
+        "response",
+        "source_id",
+        "split",
+        "temperature"
+      ],
+      "found": [
+        "id",
+        "labels",
+        "model",
+        "quality",
+        "response",
+        "source_id",
+        "split",
+        "temperature"
+      ],
+      "match": true
+    },
+    "source fields": {
+      "expected": [
+        "prompt",
+        "source",
+        "source_id",
+        "source_info",
+        "task_type"
+      ],
+      "found": [
+        "prompt",
+        "source",
+        "source_id",
+        "source_info",
+        "task_type"
+      ],
+      "match": true
+    },
+    "label fields": {
+      "expected": [
+        "due_to_null",
+        "end",
+        "implicit_true",
+        "label_type",
+        "start",
+        "text"
+      ],
+      "found": [
+        "due_to_null",
+        "end",
+        "implicit_true",
+        "label_type",
+        "meta",
+        "start",
+        "text"
+      ],
+      "match": false
+    },
+    "task names": {
+      "expected": [
+        "Data2txt",
+        "QA",
+        "Summary"
+      ],
+      "found": [
+        "Data2txt",
+        "QA",
+        "Summary"
+      ],
+      "match": true
+    },
+    "QA sources": {
+      "expected": 989,
+      "found": 989,
+      "match": true
+    },
+    "QA responses": {
+      "expected": 5934,
+      "found": 5934,
+      "match": true
+    },
+    "QA hallucinated_responses": {
+      "expected": 1724,
+      "found": 1724,
+      "match": true
+    },
+    "QA spans": {
+      "expected": 2927,
+      "found": 2927,
+      "match": true
+    },
+    "Summary sources": {
+      "expected": 943,
+      "found": 943,
+      "match": true
+    },
+    "Summary responses": {
+      "expected": 5658,
+      "found": 5658,
+      "match": true
+    },
+    "Summary hallucinated_responses": {
+      "expected": 1686,
+      "found": 1686,
+      "match": true
+    },
+    "Summary spans": {
+      "expected": 2072,
+      "found": 2072,
+      "match": true
+    },
+    "Data2txt sources": {
+      "expected": 1033,
+      "found": 1033,
+      "match": true
+    },
+    "Data2txt responses": {
+      "expected": 6198,
+      "found": 6198,
+      "match": true
+    },
+    "Data2txt hallucinated_responses": {
+      "expected": 4254,
+      "found": 4254,
+      "match": true
+    },
+    "Data2txt spans": {
+      "expected": 9290,
+      "found": 9290,
+      "match": true
+    }
+  }
+}
