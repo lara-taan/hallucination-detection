@@ -6,13 +6,13 @@ sentence can only be labelled correctly if we know exactly where it sits.
 
 import re
 
-# Sentence-ending punctuation, optional closing quotes or brackets, then a space
-# followed by something that can start a sentence. Newlines are handled apart.
+# Sentence-ending punctuation, optional closing quotes or brackets, then the
+# end of the line, or a space followed by something that can start a sentence.
 # A citation such as "(Passage 2)" after the full stop stays with its sentence.
 BOUNDARY = re.compile(
     r"[.!?]+[\"'”’)\]*]*"
     r"(?:\s*\((?:[Ss]ee )?[Pp]assages?\s[^()]*\)\.?)?"
-    r"(?=\s+[\"'“‘(\[*•-]*[A-Z0-9])"
+    r"(?=\s+[\"'“‘(\[*•-]*[A-Z0-9]|\s*$)"
 )
 
 # Words whose final full stop does not end a sentence.

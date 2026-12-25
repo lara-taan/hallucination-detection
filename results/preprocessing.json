@@ -37,9 +37,9 @@
         "responses": 875,
         "hallucinated_responses": 160,
         "hallucinated_response_rate": 0.1829,
-        "sentences": 5699,
-        "unsupported_sentences": 364,
-        "unsupported_sentence_rate": 0.0639,
+        "sentences": 5612,
+        "unsupported_sentences": 363,
+        "unsupported_sentence_rate": 0.0647,
         "responses_only_implicit_true": 26,
         "sentences_only_implicit_true": 53
       },
@@ -48,22 +48,22 @@
         "responses": 3995,
         "hallucinated_responses": 1284,
         "hallucinated_response_rate": 0.3214,
-        "sentences": 29711,
-        "unsupported_sentences": 3066,
-        "unsupported_sentence_rate": 0.1032,
+        "sentences": 29071,
+        "unsupported_sentences": 2986,
+        "unsupported_sentence_rate": 0.1027,
         "responses_only_implicit_true": 298,
-        "sentences_only_implicit_true": 684
+        "sentences_only_implicit_true": 669
       },
       "validation": {
         "sources": 150,
         "responses": 870,
         "hallucinated_responses": 256,
         "hallucinated_response_rate": 0.2943,
-        "sentences": 5953,
-        "unsupported_sentences": 561,
+        "sentences": 5825,
+        "unsupported_sentences": 549,
         "unsupported_sentence_rate": 0.0942,
         "responses_only_implicit_true": 62,
-        "sentences_only_implicit_true": 139
+        "sentences_only_implicit_true": 135
       }
     },
     "chunks_by_max_words": {

@@ -23,6 +23,7 @@ def sentences(text):
         ("It costs 3.5 dollars.", ["It costs 3.5 dollars."]),
         # A citation stays with the sentence it supports.
         ("It is red. (Passage 2) It is big.", ["It is red. (Passage 2)", "It is big."]),
+        ("1. It is red. (Passage 2)\n2. Big.", ["1. It is red. (Passage 2)", "2. Big."]),
         ("One.\n---\nTwo.", ["One.", "Two."]),
         ("", []),
     ],

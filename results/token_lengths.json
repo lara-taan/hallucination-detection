@@ -3,9 +3,9 @@
     "model": "sentence-transformers/all-MiniLM-L6-v2",
     "max_tokens": 256,
     "sentences": {
-      "count": 35664,
+      "count": 34896,
       "median": 22.0,
-      "p95": 42.0,
+      "p95": 43.0,
       "p99": 56.0,
       "max": 130,
       "over_limit": 0
@@ -39,9 +39,9 @@
     "model": "cross-encoder/nli-deberta-v3-xsmall",
     "max_tokens": 512,
     "sentences": {
-      "count": 35664,
+      "count": 34896,
       "median": 21.0,
-      "p95": 40.0,
+      "p95": 41.0,
       "p99": 53.0,
       "max": 111,
       "over_limit": 0
