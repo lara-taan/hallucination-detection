@@ -70,3 +70,8 @@ def assign_splits(groups, official_split, n_validation, seed):
         validation_count += len(group) if to_validation else 0
         splits.update({s: "validation" if to_validation else "train" for s in group})
     return splits, removed
+
+
+def sample_sources(source_ids, n_sources, seed):
+    """Draw whole questions at random, whatever order the ids come in."""
+    return set(random.Random(seed).sample(sorted(set(source_ids)), n_sources))

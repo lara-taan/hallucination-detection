@@ -11,6 +11,18 @@ WORD = re.compile(r"\d+(?:[.,]\d+)*|\w+")
 LIST_NUMBER = re.compile(r"^[\s*•-]*\d{1,2}[.)]\s+")
 CITATION = re.compile(r"\bpassages?\s+\d+(?:\s*(?:,|and|&)\s*\d+)*", re.IGNORECASE)
 
+# Phrases about the answer itself, chosen from frequent phrases in training
+# answers. Such sentences are rarely labelled unsupported.
+MENTIONS_PASSAGES = re.compile(
+    r"\b(?:given|provided|these|the) (?:passages?|text|context)\b", re.IGNORECASE
+)
+ANNOUNCES_ANSWER = re.compile(
+    r"^\W*(?:sure|certainly|here(?:'s|\u2019s| is| are))\b|\bunable to answer\b"
+    r"|\banswer (?:to )?(?:the|your|this) question\b|\bhope (?:this|that) helps\b"
+    r"|\blet me know if\b|:\s*$",
+    re.IGNORECASE,
+)
+
 LEXICAL_FEATURES = [
     "tfidf_best_passage",
     "tfidf_whole_source",
@@ -51,6 +63,17 @@ def overlap_features(sentence, source_words, source_bigrams):
         "number_overlap": share_found(numbers, source_words),
         "missing_words": float(np.log1p(len(content - source_words))),
     }
+
+
+def phrase_features(texts):
+    """Flag sentences that talk about the answer or the passages (1 or 0)."""
+    texts = [clean_sentence(text) for text in texts]
+    return pd.DataFrame(
+        {
+            "mentions_passages": [float(bool(MENTIONS_PASSAGES.search(t))) for t in texts],
+            "announces_answer": [float(bool(ANNOUNCES_ANSWER.search(t))) for t in texts],
+        }
+    )
 
 
 class LexicalFeatures:

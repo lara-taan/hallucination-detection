@@ -6,7 +6,7 @@ import pytest
 
 from src.config import load_config
 from src.data import get_passages, load_jsonl
-from src.splits import assign_splits, group_sources, near_duplicate_pairs
+from src.splits import assign_splits, group_sources, near_duplicate_pairs, sample_sources
 
 
 def test_near_duplicates_are_found():
@@ -83,3 +83,10 @@ def test_real_sentence_labels_agree_with_response_labels():
         if row["label"] == 1
     }
     assert unsupported == {r["id"] for r in load_jsonl(RESPONSES) if r["labels"]}
+
+
+def test_sample_sources_does_not_depend_on_the_order():
+    ids = [str(i) for i in range(50)]
+    sample = sample_sources(ids, 10, seed=1)
+    assert len(sample) == 10
+    assert sample == sample_sources(ids[::-1] * 2, 10, seed=1)

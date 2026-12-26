@@ -3,6 +3,7 @@
 import hashlib
 
 import numpy as np
+import pandas as pd
 
 from src.features import clean_sentence
 
@@ -61,6 +62,19 @@ def verify(sentences, chunks, positions, settings, cache_dir, make_model):
     probabilities = np.full((*positions.shape, len(LABELS)), np.nan, dtype=np.float32)
     probabilities[rows, places] = results[[index[pair] for pair in pairs]]
     return probabilities
+
+
+def nli_features(probabilities, top_k):
+    """Return the best entailment and contradiction as features for M4.
+
+    Most probabilities are very close to 0 or 1. The logit, log(p / (1 - p)),
+    spreads them out, so a linear model can still tell 0.99 from 0.999.
+    """
+    best = np.nanmax(probabilities[:, :top_k], axis=1).astype(float).clip(1e-6, 1 - 1e-6)
+    logits = np.log(best / (1 - best))
+    return pd.DataFrame(
+        {name: logits[:, LABELS.index(name)] for name in ("entailment", "contradiction")}
+    )
 
 
 def nli_scores(probabilities, top_k):

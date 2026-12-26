@@ -4,7 +4,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from src.verification import cached_nli, nli_scores, verify
+from src.verification import cached_nli, nli_features, nli_scores, verify
 
 SETTINGS = {"revision": "v1"}
 
@@ -54,3 +54,12 @@ def test_nli_scores_use_the_best_evidence_within_top_k():
     assert nli_scores(probabilities, 1)["not_supported"] == pytest.approx([0.8])
     assert nli_scores(probabilities, 2)["not_supported"] == pytest.approx([0.1])
     assert nli_scores(probabilities, 2)["contradicted"] == pytest.approx([0.1])
+
+
+def test_nli_features_ignore_missing_chunks_and_stay_finite():
+    missing = [np.nan] * 3
+    probabilities = np.array([[[0.5, 0.5, 0.0], missing], [[0.0, 0.0, 1.0], [1.0, 0.0, 0.0]]])
+    features = nli_features(probabilities, 2)
+    assert features["entailment"][0] == pytest.approx(0)
+    assert np.isfinite(features.to_numpy()).all()
+    assert features["entailment"][1] == features["contradiction"][1] > 10

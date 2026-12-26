@@ -4,7 +4,13 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from src.features import LexicalFeatures, clean_sentence, overlap_features, tokenize
+from src.features import (
+    LexicalFeatures,
+    clean_sentence,
+    overlap_features,
+    phrase_features,
+    tokenize,
+)
 
 SOURCE = "Bake the bread at 350 degrees for 40 minutes."
 
@@ -48,3 +54,17 @@ def test_transform_keeps_the_sentence_order():
     assert features.index.tolist() == [7, 3, 5]
     assert features["word_overlap"].tolist() == [1, 1, 0]
     assert features.loc[3, "tfidf_best_passage"] == pytest.approx(1)
+
+
+def test_phrases_about_the_answer_are_flagged():
+    flags = phrase_features(
+        [
+            "Unable to answer based on given passages.",
+            "Sure!",
+            "Here are the steps:",
+            "The passages do not say.",
+            "Bake the bread for 40 minutes.",
+        ]
+    )
+    assert flags["announces_answer"].tolist() == [1, 1, 1, 0, 0]
+    assert flags["mentions_passages"].tolist() == [1, 0, 0, 1, 0]
