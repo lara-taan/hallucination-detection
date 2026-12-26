@@ -1,0 +1,90 @@
+{
+  "note": "Chosen on validation and committed before the test split was scored.",
+  "main_method": "M5",
+  "seed": 42,
+  "bootstrap_samples": 1000,
+  "pretrained_models": {
+    "embedding": {
+      "name": "sentence-transformers/all-MiniLM-L6-v2",
+      "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "max_tokens": 256
+    },
+    "nli": {
+      "name": "cross-encoder/nli-deberta-v3-xsmall",
+      "revision": "a150876415327c80daeff35ca6f68f5ed8cf5c24",
+      "max_tokens": 512
+    }
+  },
+  "M0": {
+    "thresholds": {
+      "sentence": 0.5,
+      "answer": 0.5
+    }
+  },
+  "M1": {
+    "c": 10,
+    "thresholds": {
+      "sentence": 0.7511480121876737,
+      "answer": 0.7446151085249387
+    }
+  },
+  "M2": {
+    "chunk_max_words": 50,
+    "thresholds": {
+      "sentence": 0.35435062646865845,
+      "answer": 0.41773343086242676
+    }
+  },
+  "M3": {
+    "chunk_max_words": 120,
+    "top_k": 5,
+    "score": "not_supported",
+    "thresholds": {
+      "sentence": 0.9874320030212402,
+      "answer": 0.9779179096221924
+    }
+  },
+  "M4": {
+    "c": 0.01,
+    "groups": [
+      "lexical",
+      "embedding",
+      "nli",
+      "phrases"
+    ],
+    "train_sources": 228,
+    "thresholds": {
+      "sentence": 0.7146591309572415,
+      "answer": 0.6934315848735448
+    }
+  },
+  "M5": {
+    "chunk_max_words": 120,
+    "top_k": 3,
+    "learning_rate": 1e-05,
+    "epoch": 2.0,
+    "weights_sha256": "a9cd1853f4af8bd71c9bfe0eaa53479c204a3b51b9bb7e92828db021999d47e2",
+    "thresholds": {
+      "sentence": 0.7120584,
+      "answer": 0.51512617
+    }
+  },
+  "planned_comparisons": [
+    [
+      "M1",
+      "M4"
+    ],
+    [
+      "M1",
+      "M5"
+    ],
+    [
+      "M3",
+      "M5"
+    ],
+    [
+      "M4",
+      "M5"
+    ]
+  ]
+}

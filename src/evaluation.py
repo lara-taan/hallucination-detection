@@ -85,12 +85,12 @@ def to_answer_level(sentences, scores):
     )
 
 
-def evaluate(sentences, scores, config, threshold=None):
+def evaluate(sentences, scores, config, thresholds=None):
     """Score one method at sentence and answer level.
 
-    Without a given threshold, each level gets the one with the best F1, plus
-    95% intervals. (M0 has a fixed threshold and constant scores, so intervals
-    would say nothing about it.)
+    `thresholds` gives the fixed threshold of each level, as on test. Without it,
+    each level gets the one with the best F1: use this on validation only.
+    Constant scores (M0) get no 95% intervals, which would say nothing.
     """
     answers = to_answer_level(sentences, scores)
     levels = {
@@ -99,9 +99,9 @@ def evaluate(sentences, scores, config, threshold=None):
     }
     report = {}
     for level, (labels, values, groups) in levels.items():
-        chosen = best_f1_threshold(labels, values) if threshold is None else threshold
+        chosen = thresholds[level] if thresholds else best_f1_threshold(labels, values)
         report[level] = compute_metrics(labels, values, chosen)
-        if threshold is None:
+        if np.ptp(values) > 0:
             report[level]["ci95"] = bootstrap_intervals(
                 labels, values, groups, chosen,
                 config["evaluation"]["bootstrap_samples"], config["seed"],

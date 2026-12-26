@@ -73,13 +73,15 @@ def histogram(ax, values, bins, title, unit):
     ax.yaxis.set_major_formatter("{x:,.0f}")
 
 
-def plot_precision_recall(sentences, methods):
+def plot_precision_recall(sentences, methods, split="validation"):
     """Draw precision against recall, with the no-skill level for reference.
 
     `methods` maps a name to (sentence scores, report from `evaluate`). The dot
-    on each curve is the chosen threshold.
+    on each curve is the chosen threshold. It has the best F1 on validation, but
+    not necessarily on test.
     """
     figure, axes = plt.subplots(1, 2, figsize=(9, 3.8), layout="constrained", sharey=True)
+    f1_name = "best F1" if split == "validation" else "F1"
     for name, (scores, report) in methods.items():
         color = METHOD_COLORS[name]
         answers = to_answer_level(sentences, scores)
@@ -92,7 +94,7 @@ def plot_precision_recall(sentences, methods):
             chosen = report[level]
             # Skip the artificial last point (recall 0, precision 1).
             ax.plot(recall[:-1], precision[:-1], color=color, linewidth=2,
-                    label=f"{name} (best F1 {chosen['f1']:.2f})")
+                    label=f"{name} ({f1_name} {chosen['f1']:.2f})")
             ax.plot(chosen["recall"], chosen["precision"], "o", color=color, markersize=9,
                     markeredgecolor="white", markeredgewidth=2, zorder=3)
     for ax, title, labels in zip(
@@ -102,7 +104,7 @@ def plot_precision_recall(sentences, methods):
         ax.axhline(rate, color=MUTED, linewidth=1.5, linestyle=(0, (4, 3)))
         ax.annotate(f"no skill: {rate:.2f}", (1, rate), xytext=(0, -5),
                     textcoords="offset points", ha="right", va="top", color=INK)
-        ax.set(title=f"{title} (validation)", xlabel="recall", xlim=(0, 1), ylim=(0, 1))
+        ax.set(title=f"{title} ({split})", xlabel="recall", xlim=(0, 1), ylim=(0, 1))
         ax.legend(loc="upper right")
         ax.grid()
     axes[0].set_ylabel("precision")

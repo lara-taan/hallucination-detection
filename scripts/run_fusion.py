@@ -16,7 +16,6 @@ Run from the project root, after run_nli:  python -m scripts.run_fusion
 """
 
 import json
-from functools import cache
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -25,19 +24,13 @@ import pandas as pd
 from src.config import load_config
 from src.data import get_passages, load_jsonl
 from src.evaluation import compare_rankings, evaluate, recall_by_type
-from src.features import LEXICAL_FEATURES, LexicalFeatures, phrase_features
+from src.features import LexicalFeatures, phrase_features
 from src.models import fit_best_classifier
+from src.pipeline import FEATURE_GROUPS, NeuralModels, load_chunks
 from src.plots import horizontal_bars, plot_precision_recall, save_figure, set_style
-from src.retrieval import embed_and_retrieve
 from src.splits import sample_sources
-from src.verification import nli_features, verify
+from src.verification import nli_features
 
-GROUPS = {
-    "lexical": LEXICAL_FEATURES,
-    "embedding": ["similarity"],
-    "nli": ["entailment", "contradiction"],
-    "phrases": ["mentions_passages", "announces_answer"],
-}
 # Each variant lists the feature groups it keeps.
 VARIANTS = {
     "M4 (all groups)": ["lexical", "embedding", "nli", "phrases"],
@@ -50,33 +43,14 @@ VARIANTS = {
 }
 
 
-def neural_features(sentences, config, m2_chunk_size, m3_settings):
+def neural_features(sentences, models, processed_dir, m2_chunk_size, m3_settings):
     """Compute the M2 and M3 features, reusing cached model outputs."""
-    paths, models = config["paths"], config["models"]
+    def chunks(size):
+        return load_chunks(processed_dir, "qa", size, sentences["source_id"])
 
-    @cache
-    def make_embedder():
-        from src.neural import Embedder  # slow import, skipped when all is cached
-
-        return Embedder(models["embedding"])
-
-    @cache
-    def make_nli():
-        from src.neural import NLIModel
-
-        return NLIModel(models["nli"])
-
-    def retrieve_chunks(size, top_k):
-        chunks = pd.DataFrame(load_jsonl(paths["processed_data"] / f"qa_chunks_{size}.jsonl"))
-        chunks = chunks[chunks["source_id"].isin(sentences["source_id"])].reset_index(drop=True)
-        return chunks, *embed_and_retrieve(
-            sentences, chunks, models["embedding"], paths["cache"], make_embedder, top_k
-        )
-
-    _, _, similarities = retrieve_chunks(m2_chunk_size, 1)
     top_k = m3_settings["top_k"]
-    chunks, positions, _ = retrieve_chunks(m3_settings["chunk_max_words"], top_k)
-    probabilities = verify(sentences, chunks, positions, models["nli"], paths["cache"], make_nli)
+    _, similarities = models.retrieve(sentences, chunks(m2_chunk_size), top_k=1)
+    probabilities = models.verify(sentences, chunks(m3_settings["chunk_max_words"]), top_k)
     return nli_features(probabilities, top_k).assign(similarity=similarities[:, 0])
 
 
@@ -117,13 +91,13 @@ def main():
     }
 
     extractor = LexicalFeatures().fit(train, passages)
-    features = {}
+    models, features = NeuralModels(config), {}
     for name, sentences in (("train", train), ("validation", validation)):
         features[name] = pd.concat(
             [
                 extractor.transform(sentences, passages),
                 neural_features(
-                    sentences, config,
+                    sentences, models, paths["processed_data"],
                     embedding_results["M2"]["chosen_chunk_max_words"],
                     nli_results["M3"]["chosen"],
                 ),
@@ -134,21 +108,21 @@ def main():
 
     # Train every variant in the same way: only its feature columns differ.
     labels = validation["label"]
-    models, scores, variants = {}, {}, {}
+    classifiers, scores, variants = {}, {}, {}
     for name, groups in VARIANTS.items():
-        columns = [column for group in groups for column in GROUPS[group]]
+        columns = [column for group in groups for column in FEATURE_GROUPS[group]]
         model, best_c, _ = fit_best_classifier(
             features["train"][columns], train["label"],
             features["validation"][columns], labels, config["m4"]["c_values"],
         )
-        models[name] = (model, columns)
+        classifiers[name] = (model, columns)
         scores[name] = model.predict_proba(features["validation"][columns])[:, 1]
         report = evaluate(validation, scores[name], config)
         variants[name] = {"groups": groups, "chosen_c": best_c, **report}
 
-    m4_name, m1_same_name = "M4 (all groups)", "lexical only (M1)"
+    m4_name = "M4 (all groups)"
     m4_scores, m4_report = scores[m4_name], variants[m4_name]
-    model, columns = models[m4_name]
+    model, columns = classifiers[m4_name]
 
     saved = {
         "M1": read_result("baseline_validation.json")["M1"],
@@ -162,7 +136,7 @@ def main():
     methods["M4"] = (m4_scores, m4_report)
 
     bootstrap = (config["evaluation"]["bootstrap_samples"], config["seed"])
-    about_answer = features["validation"][GROUPS["phrases"]].max(axis=1).to_numpy() == 1
+    about_answer = features["validation"][FEATURE_GROUPS["phrases"]].max(axis=1).to_numpy() == 1
     supported = labels.to_numpy() == 0
     false_alarms, found = {}, {}
     for name, (values, method_report) in methods.items():

@@ -40,17 +40,9 @@ def cached_nli(premises, hypotheses, settings, cache_dir, make_model, block_size
     return np.concatenate(blocks)
 
 
-def verify(sentences, chunks, positions, settings, cache_dir, make_model):
-    """Score every sentence (hypothesis) against its retrieved chunks (premises).
-
-    `positions` comes from `retrieve`. Returns an array of shape (sentences,
-    top_k, 3) with the probabilities in the order of LABELS, and NaN where a
-    source had fewer chunks than top_k.
-    """
-    texts = [clean_sentence(text) for text in sentences["text"]]
-    chunk_texts = chunks["text"].tolist()
-    rows, places = np.nonzero(positions >= 0)
-    pairs = [(chunk_texts[positions[r, p]], texts[r]) for r, p in zip(rows, places)]
+def score_pairs(premises, sentences, settings, cache_dir, make_model):
+    """Return the probabilities (in the order of LABELS) of (premise, sentence) pairs."""
+    pairs = [(p, clean_sentence(s)) for p, s in zip(premises, sentences, strict=True)]
     # Several answers to one question may share a sentence: score it only once.
     # Similar lengths go together, so that a block wastes little time on padding.
     unique = sorted(set(pairs), key=lambda pair: (len(pair[0]) + len(pair[1]), pair))
@@ -59,8 +51,24 @@ def verify(sentences, chunks, positions, settings, cache_dir, make_model):
         settings, cache_dir, make_model,
     )
     index = {pair: i for i, pair in enumerate(unique)}
+    return results[[index[pair] for pair in pairs]]
+
+
+def verify(sentences, chunks, positions, settings, cache_dir, make_model):
+    """Score every sentence (hypothesis) against its retrieved chunks (premises).
+
+    `positions` comes from `retrieve`. Returns an array of shape (sentences,
+    top_k, 3) with the probabilities in the order of LABELS, and NaN where a
+    source had fewer chunks than top_k.
+    """
+    texts = sentences["text"].tolist()
+    chunk_texts = chunks["text"].tolist()
+    rows, places = np.nonzero(positions >= 0)
     probabilities = np.full((*positions.shape, len(LABELS)), np.nan, dtype=np.float32)
-    probabilities[rows, places] = results[[index[pair] for pair in pairs]]
+    premises = [chunk_texts[i] for i in positions[rows, places]]
+    probabilities[rows, places] = score_pairs(
+        premises, [texts[r] for r in rows], settings, cache_dir, make_model
+    )
     return probabilities
 
 

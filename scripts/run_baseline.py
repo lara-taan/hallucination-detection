@@ -57,7 +57,9 @@ def main():
         "split": "validation",
         "note": "C and the thresholds were chosen on this same split, so the "
                 "scores are slightly optimistic. The test split was not used.",
-        "M0": evaluate(validation, m0_scores, config, threshold=0.5),
+        "M0": evaluate(
+            validation, m0_scores, config, {"sentence": 0.5, "answer": 0.5}
+        ),
         "M1": {
             **m1_report,
             "sentence_recall_by_type": recall_by_type(

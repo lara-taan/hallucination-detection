@@ -5,7 +5,7 @@ import pandas as pd
 import pytest
 
 from src.evaluation import (
-    best_f1_threshold, bootstrap_intervals, compute_metrics, to_answer_level,
+    best_f1_threshold, bootstrap_intervals, compute_metrics, evaluate, to_answer_level,
 )
 
 
@@ -49,3 +49,18 @@ def test_bootstrap_is_reproducible_and_surrounds_the_score():
     assert first == bootstrap_intervals(labels, scores, groups, 0.6, 50, seed=1)
     low, high = first["auroc"]
     assert low < compute_metrics(labels, scores, 0.6)["auroc"] < high
+
+
+def test_evaluate_uses_the_given_thresholds():
+    sentences = pd.DataFrame(
+        {
+            "response_id": list("aabbccdd"),
+            "source_id": list("aabbccdd"),
+            "label": [0, 1, 0, 0, 1, 0, 0, 0],
+        }
+    )
+    scores = np.array([0.1, 0.9, 0.2, 0.6, 0.4, 0.3, 0.1, 0.2])
+    config = {"evaluation": {"bootstrap_samples": 5}, "seed": 0}
+    report = evaluate(sentences, scores, config, {"sentence": 0.8, "answer": 0.5})
+    assert report["sentence"]["confusion_matrix"] == {"tn": 6, "fp": 0, "fn": 1, "tp": 1}
+    assert report["answer"]["confusion_matrix"] == {"tn": 1, "fp": 1, "fn": 1, "tp": 1}
