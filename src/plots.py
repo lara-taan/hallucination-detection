@@ -135,6 +135,44 @@ def plot_training_curves(histories):
     return figure
 
 
+def plot_reliability(tables):
+    """Draw predicted against observed rates. On the diagonal, 0.7 means 70%.
+
+    `tables` maps a title to its reliability table. Larger dots hold more sentences.
+    """
+    figure, axes = plt.subplots(1, len(tables), figsize=(9, 4.2), layout="constrained",
+                                sharey=True)
+    for ax, (title, table) in zip(axes, tables.items()):
+        ax.plot([0, 1], [0, 1], color=MUTED, linewidth=1.5, linestyle=(0, (4, 3)))
+        ax.plot(table["predicted"], table["observed"], color=BLUE, linewidth=2)
+        ax.scatter(table["predicted"], table["observed"], s=30 + table["sentences"] ** 0.5 * 4,
+                   color=BLUE, edgecolor="white", linewidth=1.5, zorder=3)
+        ax.set(title=title, xlabel="predicted probability of unsupported",
+               xlim=(-0.05, 1.05), ylim=(-0.05, 1.05))
+        ax.grid()
+    axes[0].set_ylabel("share really unsupported")
+    axes[0].annotate("perfect", (0.3, 0.3), xytext=(-6, 6), textcoords="offset points",
+                     ha="right", color=INK)
+    return figure
+
+
+def plot_review(curves):
+    """Draw the error rate left as more sentences go to a person, per method."""
+    figure, ax = plt.subplots(figsize=(6.5, 4), layout="constrained")
+    for name, curve in curves.items():
+        # The last few points average over almost no sentences.
+        part = curve[curve["reviewed_share"] <= 0.9]
+        ax.plot(100 * part["reviewed_share"], 100 * part["error_rate"],
+                color=METHOD_COLORS[name], linewidth=2, label=name)
+    ax.set(title="Errors left after human review (test)", xlim=(0, 90),
+           xlabel="least certain sentences sent to a person (%)",
+           ylabel="wrong verdicts among the rest (%)")
+    ax.set_ylim(bottom=0)
+    ax.grid()
+    ax.legend()
+    return figure
+
+
 def save_figure(figure, path):
     """Save a figure, creating its folder if needed."""
     path.parent.mkdir(parents=True, exist_ok=True)

@@ -1,0 +1,360 @@
+{
+  "split": "test",
+  "note": "Calibration fitted on validation. Verdicts use the frozen thresholds.",
+  "sentences": 5612,
+  "unsupported_rate": 0.06468282252316465,
+  "constant_guess_brier": 0.061373109529820655,
+  "methods": {
+    "M1": {
+      "slope": 1.0094525411272546,
+      "intercept": -2.290645304736097,
+      "calibrated_threshold": 0.23586979979966288,
+      "before": {
+        "ece": 0.3154177328755254,
+        "ece_ci95": [
+          0.2901132263097459,
+          0.33906388375856983
+        ],
+        "brier": 0.18803923277712276,
+        "brier_ci95": [
+          0.17345372970251755,
+          0.20347797906583728
+        ],
+        "mean_probability": 0.3801005553986901
+      },
+      "after": {
+        "ece": 0.025346014454299095,
+        "ece_ci95": [
+          0.010928761068775697,
+          0.04214686497482103
+        ],
+        "brier": 0.05473723131728169,
+        "brier_ci95": [
+          0.04204135811966182,
+          0.07205100833020751
+        ],
+        "mean_probability": 0.08964204157310535
+      },
+      "human_review": [
+        {
+          "reviewed_share": 0,
+          "reviewed": 0,
+          "error_rate_of_rest": 0.09693513898788311,
+          "missed_seen": 0,
+          "false_alarms_seen": 0
+        },
+        {
+          "reviewed_share": 0.05,
+          "reviewed": 281,
+          "error_rate_of_rest": 0.061151753892327895,
+          "missed_seen": 0,
+          "false_alarms_seen": 218
+        },
+        {
+          "reviewed_share": 0.1,
+          "reviewed": 561,
+          "error_rate_of_rest": 0.044149673332013466,
+          "missed_seen": 10,
+          "false_alarms_seen": 311
+        },
+        {
+          "reviewed_share": 0.2,
+          "reviewed": 1122,
+          "error_rate_of_rest": 0.0334075723830735,
+          "missed_seen": 83,
+          "false_alarms_seen": 311
+        },
+        {
+          "reviewed_share": 0.3,
+          "reviewed": 1684,
+          "error_rate_of_rest": 0.02469450101832994,
+          "missed_seen": 136,
+          "false_alarms_seen": 311
+        },
+        {
+          "reviewed_share": 0.5,
+          "reviewed": 2806,
+          "error_rate_of_rest": 0.0135424091233072,
+          "missed_seen": 195,
+          "false_alarms_seen": 311
+        }
+      ]
+    },
+    "M4": {
+      "slope": 1.0319339498056952,
+      "intercept": -2.181990017962071,
+      "calibrated_threshold": 0.22538613316709422,
+      "before": {
+        "ece": 0.23414761307863982,
+        "ece_ci95": [
+          0.21235476248816987,
+          0.25449641099840736
+        ],
+        "brier": 0.13154307194063072,
+        "brier_ci95": [
+          0.11899691685037538,
+          0.14490876495467667
+        ],
+        "mean_probability": 0.2988304356018045
+      },
+      "after": {
+        "ece": 0.020708947517593206,
+        "ece_ci95": [
+          0.013795338228662786,
+          0.03596792399011979
+        ],
+        "brier": 0.048497423465757146,
+        "brier_ci95": [
+          0.037807882686200216,
+          0.06314209782118968
+        ],
+        "mean_probability": 0.08479554874302637
+      },
+      "human_review": [
+        {
+          "reviewed_share": 0,
+          "reviewed": 0,
+          "error_rate_of_rest": 0.09640057020669993,
+          "missed_seen": 0,
+          "false_alarms_seen": 0
+        },
+        {
+          "reviewed_share": 0.05,
+          "reviewed": 281,
+          "error_rate_of_rest": 0.06340273869818046,
+          "missed_seen": 0,
+          "false_alarms_seen": 203
+        },
+        {
+          "reviewed_share": 0.1,
+          "reviewed": 561,
+          "error_rate_of_rest": 0.03345872104533756,
+          "missed_seen": 0,
+          "false_alarms_seen": 372
+        },
+        {
+          "reviewed_share": 0.2,
+          "reviewed": 1122,
+          "error_rate_of_rest": 0.01893095768374165,
+          "missed_seen": 50,
+          "false_alarms_seen": 406
+        },
+        {
+          "reviewed_share": 0.3,
+          "reviewed": 1684,
+          "error_rate_of_rest": 0.01374745417515275,
+          "missed_seen": 78,
+          "false_alarms_seen": 409
+        },
+        {
+          "reviewed_share": 0.5,
+          "reviewed": 2806,
+          "error_rate_of_rest": 0.007840342124019958,
+          "missed_seen": 107,
+          "false_alarms_seen": 412
+        }
+      ]
+    },
+    "M5": {
+      "slope": 0.5703508855815769,
+      "intercept": -1.3841623863387922,
+      "calibrated_threshold": 0.2957194859277834,
+      "before": {
+        "ece": 0.05480054193337491,
+        "ece_ci95": [
+          0.0420483265581282,
+          0.07132926718123424
+        ],
+        "brier": 0.06218229790773019,
+        "brier_ci95": [
+          0.052139066788228466,
+          0.07410364479333269
+        ],
+        "mean_probability": 0.11948336445653956
+      },
+      "after": {
+        "ece": 0.017838332425989825,
+        "ece_ci95": [
+          0.008859472372327605,
+          0.03217885611566573
+        ],
+        "brier": 0.04289890437022902,
+        "brier_ci95": [
+          0.03411972740207735,
+          0.05464310443857714
+        ],
+        "mean_probability": 0.08169042413334097
+      },
+      "human_review": [
+        {
+          "reviewed_share": 0,
+          "reviewed": 0,
+          "error_rate_of_rest": 0.06664290805416964,
+          "missed_seen": 0,
+          "false_alarms_seen": 0
+        },
+        {
+          "reviewed_share": 0.05,
+          "reviewed": 281,
+          "error_rate_of_rest": 0.03807915963233915,
+          "missed_seen": 0,
+          "false_alarms_seen": 171
+        },
+        {
+          "reviewed_share": 0.1,
+          "reviewed": 561,
+          "error_rate_of_rest": 0.024747574737675707,
+          "missed_seen": 34,
+          "false_alarms_seen": 215
+        },
+        {
+          "reviewed_share": 0.2,
+          "reviewed": 1122,
+          "error_rate_of_rest": 0.016258351893095768,
+          "missed_seen": 71,
+          "false_alarms_seen": 230
+        },
+        {
+          "reviewed_share": 0.3,
+          "reviewed": 1684,
+          "error_rate_of_rest": 0.011710794297352342,
+          "missed_seen": 98,
+          "false_alarms_seen": 230
+        },
+        {
+          "reviewed_share": 0.5,
+          "reviewed": 2806,
+          "error_rate_of_rest": 0.0042765502494654314,
+          "missed_seen": 132,
+          "false_alarms_seen": 230
+        }
+      ],
+      "reliability": {
+        "before": [
+          {
+            "bin": 0,
+            "sentences": 4617,
+            "predicted": 0.01985653447890405,
+            "observed": 0.016677496209659953
+          },
+          {
+            "bin": 1,
+            "sentences": 243,
+            "predicted": 0.14035498572427985,
+            "observed": 0.07818930041152264
+          },
+          {
+            "bin": 2,
+            "sentences": 87,
+            "predicted": 0.24515178919540231,
+            "observed": 0.09195402298850575
+          },
+          {
+            "bin": 3,
+            "sentences": 52,
+            "predicted": 0.34919975153846156,
+            "observed": 0.11538461538461539
+          },
+          {
+            "bin": 4,
+            "sentences": 62,
+            "predicted": 0.45408395322580647,
+            "observed": 0.12903225806451613
+          },
+          {
+            "bin": 5,
+            "sentences": 57,
+            "predicted": 0.5521870157894737,
+            "observed": 0.2807017543859649
+          },
+          {
+            "bin": 6,
+            "sentences": 42,
+            "predicted": 0.6341099714285714,
+            "observed": 0.19047619047619047
+          },
+          {
+            "bin": 7,
+            "sentences": 53,
+            "predicted": 0.75818697,
+            "observed": 0.32075471698113206
+          },
+          {
+            "bin": 8,
+            "sentences": 74,
+            "predicted": 0.8548325021621621,
+            "observed": 0.35135135135135137
+          },
+          {
+            "bin": 9,
+            "sentences": 325,
+            "predicted": 0.9709789815384616,
+            "observed": 0.5476923076923077
+          }
+        ],
+        "after": [
+          {
+            "bin": 0,
+            "sentences": 4847,
+            "predicted": 0.027010200305679053,
+            "observed": 0.019599752424179905
+          },
+          {
+            "bin": 1,
+            "sentences": 213,
+            "predicted": 0.14291716411406827,
+            "observed": 0.107981220657277
+          },
+          {
+            "bin": 2,
+            "sentences": 106,
+            "predicted": 0.23844252469786978,
+            "observed": 0.25471698113207547
+          },
+          {
+            "bin": 3,
+            "sentences": 75,
+            "predicted": 0.3454509019475927,
+            "observed": 0.26666666666666666
+          },
+          {
+            "bin": 4,
+            "sentences": 64,
+            "predicted": 0.44930921280995606,
+            "observed": 0.40625
+          },
+          {
+            "bin": 5,
+            "sentences": 80,
+            "predicted": 0.5541958890616929,
+            "observed": 0.4125
+          },
+          {
+            "bin": 6,
+            "sentences": 63,
+            "predicted": 0.6581739393890862,
+            "observed": 0.49206349206349204
+          },
+          {
+            "bin": 7,
+            "sentences": 85,
+            "predicted": 0.7503617186603251,
+            "observed": 0.6470588235294118
+          },
+          {
+            "bin": 8,
+            "sentences": 72,
+            "predicted": 0.8496098806816277,
+            "observed": 0.6388888888888888
+          },
+          {
+            "bin": 9,
+            "sentences": 7,
+            "predicted": 0.9134373875504502,
+            "observed": 1.0
+          }
+        ]
+      }
+    }
+  }
+}
