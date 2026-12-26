@@ -4,7 +4,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from src.verification import cached_nli, nli_features, nli_scores, verify
+from src.verification import cached_nli, combine_evidence, nli_features, nli_scores, verify
 
 SETTINGS = {"revision": "v1"}
 
@@ -63,3 +63,8 @@ def test_nli_features_ignore_missing_chunks_and_stay_finite():
     assert features["entailment"][0] == pytest.approx(0)
     assert np.isfinite(features.to_numpy()).all()
     assert features["entailment"][1] == features["contradiction"][1] > 10
+
+
+def test_combined_evidence_follows_the_source_order():
+    positions = np.array([[2, 0], [1, -1]])
+    assert combine_evidence(["a", "b", "c"], positions) == ["a c", "b"]

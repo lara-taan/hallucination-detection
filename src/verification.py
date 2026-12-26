@@ -64,6 +64,14 @@ def verify(sentences, chunks, positions, settings, cache_dir, make_model):
     return probabilities
 
 
+def combine_evidence(chunk_texts, positions):
+    """Join the retrieved chunks of each sentence into one text, for M5.
+
+    Chunks go back to their order in the source, so the text reads naturally.
+    """
+    return [" ".join(chunk_texts[i] for i in sorted(row[row >= 0])) for row in positions]
+
+
 def nli_features(probabilities, top_k):
     """Return the best entailment and contradiction as features for M4.
 

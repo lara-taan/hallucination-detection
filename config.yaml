@@ -55,5 +55,18 @@ m4:
   train_sources: 228
   c_values: [0.01, 0.1, 1, 10]
 
+# M5: fine-tuning of the M3 model (notebooks/finetune_colab.ipynb). It reads the
+# closest chunks together: three of 120 words plus a sentence fit in 512 tokens.
+m5:
+  chunk_max_words: 120
+  top_k: 3
+  learning_rates: [0.00001, 0.00003]  # compared on validation
+  batch_size: 16
+  max_epochs: 3
+  evaluations_per_epoch: 2
+  patience: 2                # stop after this many evaluations without progress
+  weight_decay: 0.01
+  warmup_share: 0.1          # share of the steps used to raise the learning rate
+
 evaluation:
   bootstrap_samples: 1000
