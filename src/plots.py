@@ -173,6 +173,32 @@ def plot_review(curves):
     return figure
 
 
+def plot_generalisation(aurocs, names):
+    """Draw each method's AUROC on two datasets, joined by a line showing the change.
+
+    `aurocs` maps a level to {method: (first, second)}; `names` are the datasets.
+    """
+    figure, axes = plt.subplots(1, len(aurocs), figsize=(9, 3.6), layout="constrained",
+                                sharey=True)
+    for ax, (level, methods) in zip(axes, aurocs.items()):
+        for row, (first, second) in enumerate(methods.values()):
+            ax.plot([first, second], [row, row], color=BASELINE, linewidth=2, zorder=1)
+            for value, color in ((first, BLUE), (second, ORANGE)):
+                ax.scatter(value, row, s=80, color=color, edgecolor="white", linewidth=1.5,
+                           zorder=2, label=names[color == ORANGE] if row == 0 else None)
+                # The label goes on the outer side of the pair, clear of the line.
+                outer = 1 if value == max(first, second) else -1
+                ax.annotate(f"{value:.2f}", (value, row), xytext=(9 * outer, 0),
+                            textcoords="offset points", va="center", color=INK,
+                            ha="left" if outer == 1 else "right")
+        ax.set(title=f"{level.capitalize()} AUROC", xlim=(0.45, 1))
+        ax.set_yticks(range(len(methods)), list(methods))
+        ax.grid(axis="x")
+    axes[0].invert_yaxis()
+    axes[0].legend(loc="lower left")
+    return figure
+
+
 def save_figure(figure, path):
     """Save a figure, creating its folder if needed."""
     path.parent.mkdir(parents=True, exist_ok=True)

@@ -153,3 +153,28 @@ def compare_rankings(sentences, scores_a, scores_b, n_samples, seed):
             for name, metric in metrics.items()
         }
     return report
+
+
+def ranking_drop(first, second, n_samples, seed):
+    """Measure how much AUROC changes from one dataset to another, with 95% intervals.
+
+    `first` and `second` are (labels, scores, groups) of the same method. The two
+    datasets share no question, so each one is redrawn on its own. AUROC is used
+    because, unlike PR-AUC and F1, it does not depend on how common errors are.
+    """
+    rng = np.random.default_rng(seed)
+    values, samples = [], []
+    for labels, scores, groups in (first, second):
+        labels, scores = np.asarray(labels), np.asarray(scores)
+        rows_of = list(pd.Series(range(len(labels))).groupby(np.asarray(groups)).indices.values())
+        values.append(roc_auc_score(labels, scores))
+        drawn_values = []
+        for _ in range(n_samples):
+            drawn = rng.integers(len(rows_of), size=len(rows_of))
+            rows = np.concatenate([rows_of[i] for i in drawn])
+            drawn_values.append(roc_auc_score(labels[rows], scores[rows]))
+        samples.append(np.array(drawn_values))
+    return {
+        "difference": float(values[1] - values[0]),
+        "ci95": np.percentile(samples[1] - samples[0], [2.5, 97.5]).tolist(),
+    }

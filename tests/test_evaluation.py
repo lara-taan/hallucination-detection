@@ -5,7 +5,8 @@ import pandas as pd
 import pytest
 
 from src.evaluation import (
-    best_f1_threshold, bootstrap_intervals, compute_metrics, evaluate, to_answer_level,
+    best_f1_threshold, bootstrap_intervals, compute_metrics, evaluate, ranking_drop,
+    to_answer_level,
 )
 
 
@@ -64,3 +65,14 @@ def test_evaluate_uses_the_given_thresholds():
     report = evaluate(sentences, scores, config, {"sentence": 0.8, "answer": 0.5})
     assert report["sentence"]["confusion_matrix"] == {"tn": 6, "fp": 0, "fn": 1, "tp": 1}
     assert report["answer"]["confusion_matrix"] == {"tn": 1, "fp": 1, "fn": 1, "tp": 1}
+
+
+def test_ranking_drop_compares_two_datasets():
+    labels = [0, 1, 0, 1] * 10
+    perfect, reversed_scores = labels, [1 - label for label in labels]
+    # Every redraw needs both classes, so each group holds both here.
+    groups = [str(i // 4) for i in range(40)]
+    drop = ranking_drop((labels, perfect, groups), (labels, reversed_scores, groups), 50, 0)
+    assert drop["difference"] == -1 and drop["ci95"] == [-1, -1]
+    same = ranking_drop((labels, perfect, groups), (labels, perfect, groups), 50, 0)
+    assert same["difference"] == 0
