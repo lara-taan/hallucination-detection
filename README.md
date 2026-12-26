@@ -141,6 +141,36 @@ come from 1,000 bootstrap samples of whole questions. M5's F1 fell from 0.593 on
 
 ![Precision-recall curves on the test set](results/figures/test_precision_recall.png)
 
+<details>
+<summary><b>Confusion matrices, accuracy and macro-F1 on the test set</b></summary>
+
+"Found" and "Missed" count unsupported sentences (or hallucinated answers). "False alarms" and
+"Correctly passed" count the supported ones. Macro-F1 is the average F1 of the two classes.
+
+**Sentences:**
+
+| Method | Found | Missed | False alarms | Correctly passed | Accuracy | Macro-F1 |
+|---|---|---|---|---|---|---|
+| M0 Always "supported" | 0 | 363 | 0 | 5,249 | 0.935 | 0.483 |
+| M1 Word overlap (baseline) | 130 | 233 | 311 | 4,938 | 0.903 | 0.636 |
+| M2 Sentence embeddings | 200 | 163 | 1,578 | 3,671 | 0.690 | 0.498 |
+| M3 Pretrained NLI | 175 | 188 | 749 | 4,500 | 0.833 | 0.589 |
+| M4 M1 to M3 combined | 234 | 129 | 412 | 4,837 | 0.904 | 0.705 |
+| **M5 Fine-tuned NLI** | **219** | **144** | **230** | **5,019** | **0.933** | **0.752** |
+
+**Whole answers:**
+
+| Method | Found | Missed | False alarms | Correctly passed | Accuracy | Macro-F1 |
+|---|---|---|---|---|---|---|
+| M0 Always "supported" | 0 | 160 | 0 | 715 | 0.817 | 0.450 |
+| M1 Word overlap (baseline) | 108 | 52 | 177 | 538 | 0.738 | 0.655 |
+| M2 Sentence embeddings | 119 | 41 | 381 | 334 | 0.518 | 0.487 |
+| M3 Pretrained NLI | 149 | 11 | 413 | 302 | 0.515 | 0.500 |
+| M4 M1 to M3 combined | 136 | 24 | 216 | 499 | 0.726 | 0.669 |
+| **M5 Fine-tuned NLI** | **125** | **35** | **128** | **587** | **0.814** | **0.742** |
+
+</details>
+
 ### What each choice contributes (validation)
 
 **M4 without one feature group.** The two simple phrase flags help more than the NLI model:
@@ -190,6 +220,8 @@ and sorted by hand:
 - **Some labels are debatable,** in both directions. The scores above keep every label as it is.
 
 An AI assistant assigned these categories; [the notes](annotations/README.md) define each one.
+M5's results by hallucination type and by the LLM that wrote the answer are in
+[this chart](results/figures/m5_errors_by_group.png).
 
 ### Can its confidence be trusted?
 

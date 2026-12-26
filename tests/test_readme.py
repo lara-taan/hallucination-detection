@@ -34,6 +34,15 @@ def main_table():
     return rows
 
 
+def confusion_table(level):
+    """Correct and wrong verdicts on the test set, with the two overall metrics."""
+    return {
+        name: [f"{scores[level]['confusion_matrix'][cell]:,}" for cell in ("tp", "fn", "fp", "tn")]
+        + [f"{scores[level]['accuracy']:.3f}", f"{scores[level]['macro_f1']:.3f}"]
+        for name, scores in load("test_results.json")["methods"].items()
+    }
+
+
 def generalisation_table():
     """QA against Summary, for the trained and pretrained methods."""
     qa, summary = load("test_results.json")["methods"], load("generalisation.json")
@@ -152,6 +161,8 @@ def table_rows(heading):
 
 @pytest.mark.parametrize("heading, expected", [
     ("# LLM Hallucination Detection", main_table),
+    ("**Sentences:**", lambda: confusion_table("sentence")),
+    ("**Whole answers:**", lambda: confusion_table("answer")),
     ("### Does it work on another task?", generalisation_table),
 ])
 def test_tables_match_the_results(heading, expected):
