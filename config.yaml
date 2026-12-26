@@ -11,6 +11,7 @@ paths:
   cache: data/cache               # embeddings and NLI scores (not committed)
   models: models                  # fine-tuned model from Colab (not committed)
   results: results                # metrics and figures (committed)
+  annotations: annotations        # error categories assigned by reading (committed)
 
 # Dataset: RAGTruth (English), pinned to one commit so results stay reproducible.
 # git_sha1 is GitHub's own checksum of each file, used to verify the download.
@@ -71,3 +72,4 @@ m5:
 
 evaluation:
   bootstrap_samples: 1000
+  error_sample_size: 30      # missed and falsely flagged sentences read by hand, each

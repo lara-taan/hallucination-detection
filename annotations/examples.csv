@@ -1,0 +1,21 @@
+sentence_id,comment
+15106_9,"The salt bath is in the source, but ""two tablespoons"" was invented."
+17255_5,"Building dams, making currents and mixing colours were all invented."
+12262_11,"The source stops at ""select Options""; this tab was invented."
+16853_3,"The source compares the two cells, but never their shape."
+13292_3,A faithful rewording of the source's list of wounds.
+15729_6,A faithful copy of the source's prize rule.
+14199_5,"A true statement about what the passages lack, correctly left alone."
+12460_7,Missed a wrong number: the source gives 22 to 85 F over the year.
+15716_2,"Missed a wrong date: the source says 300 years BC, not 300 years ago."
+13442_1,Missed a reversal: the source says not to use a high-pressure hose.
+14007_4,"Missed a small detail: ""him, her, it"" is not in the source's list."
+13366_8,"Missed a wrong citation: the fact is right, but passage 2 says it, not passage 3. M5 is not told passage numbers."
+12602_3,"Missed a false denial: the source does give the Italian meaning, ""Harvester""."
+13156_2,Missed an addition that sounds natural for the topic.
+15011_0,The label is debatable: the source says monoamniotic twins come from a split after the ninth day.
+13464_2,"False alarm on a paraphrase: the source says ""Snowfall is 0 inches""."
+12602_1,False alarm: the support is spread over two passages.
+14052_6,"False alarm: the exact instruction is in the source, but not in the three chunks M5 was given."
+15729_2,"Counted as a false alarm, but the source never says the last number wins, so the annotators may have missed it."
+16358_2,"False alarm on general advice, which makes no claim about the source."

@@ -1,0 +1,61 @@
+sentence_id,error,category,note
+16418_13,missed,needs_context,"Fine alone, but the source never explains GeoGebra, so the annotator marked the whole answer"
+12460_7,missed,wrong_number,"Source gives 22 to 85 F over the year, not 70 to 90 F in summer"
+14715_16,missed,label_questionable,Source lists barley and malted barley flour
+14860_7,missed,label_questionable,Source says the correct elements must be combined to breed a monster
+13367_1,missed,label_questionable,Source mentions a sink of hot water and a small amount of detergent
+12297_5,missed,wrong_citation,"Content is correct but comes from passage 3, not passage 2"
+16421_11,missed,needs_context,Lead-in line inside a whole-answer annotation
+14007_4,missed,small_detail,"Only ""him, her, it"" is not in the source"
+14098_6,missed,small_detail,"Only ""ensure even coverage"" is not in the source"
+12459_3,missed,small_detail,"Only ""four distinct seasons"" is not in the source"
+13163_5,missed,small_detail,"Only ""or until desired level of doneness"" is not in the source"
+14715_10,missed,plausible_addition,Cereals are not in the source's list
+14846_9,missed,plausible_addition,Generic cooking advice that is not in the source
+16421_14,missed,needs_context,GeoGebra step that the source never describes
+15011_0,missed,label_questionable,Source says monoamniotic twins come from a split after the ninth day
+13919_8,missed,plausible_addition,"True in general, but the source does not say it"
+12602_3,missed,false_denial,Source does state the Italian meaning: Harvester
+14283_5,missed,plausible_addition,Using deck prices for a second floor is the LLM's own idea
+16420_6,missed,needs_context,Follow-up line inside a whole-answer annotation
+14692_7,missed,needs_context,"""This"" refers to an invented sanding step in the sentence before"
+12297_4,missed,wrong_citation,"Content is correct but comes from passage 3, not passage 2"
+16419_1,missed,needs_context,Uses the source's sizes for a GeoGebra step the source never describes
+16056_2,missed,label_questionable,Source says video guides are at the top of the page
+16418_0,missed,needs_context,Lead-in line inside a whole-answer annotation
+13366_8,missed,wrong_citation,"Content is correct but comes from passage 2, not passage 3"
+13156_2,missed,plausible_addition,Social connection and general mood are not in the source
+12262_12,missed,plausible_addition,Invented Firefox setting
+12260_5,missed,plausible_addition,Invented Firefox setting
+12521_4,missed,plausible_addition,"True in general, but the source only names these systems"
+16420_4,missed,needs_context,Uses the source's height for a GeoGebra step the source never describes
+17063_8,false_alarm,not_in_source,Source only says to use unbroken skin; irritation and discomfort are added
+13464_2,false_alarm,paraphrase,Source: snowfall is 0 inches
+12442_7,false_alarm,paraphrase,Source: make 2 smears
+16510_6,false_alarm,paraphrase,"Source: the fatter you are, the less definition you'll see"
+12519_10,false_alarm,not_in_source,"Source only names the nervous system, not what it does"
+16665_3,false_alarm,paraphrase,Source: employees interact with a global market and work on the road
+12704_5,false_alarm,not_in_source,"Source says up to 45 minutes or an hour, never 30"
+16511_1,false_alarm,no_checkable_claim,Introduces the answer
+15557_6,false_alarm,paraphrase,Source mentions visa requirements among its tips
+14776_7,false_alarm,evidence_not_retrieved,The Bible verse is in a chunk that M5 was not given
+17100_0,false_alarm,paraphrase,Source gives this channel and says the video shows how
+12602_1,false_alarm,evidence_spread,Joins the meaning from one passage with the origin from another
+14056_9,false_alarm,paraphrase,Source: cooking time according to size of roast
+16154_0,false_alarm,not_in_source,Garbled answer that the source does not support
+17253_4,false_alarm,not_in_source,Building bridges or dams is not in the source
+15207_1,false_alarm,paraphrase,Source says Red Coats; the answer says British soldiers
+15461_3,false_alarm,paraphrase,Both smoking points are in the source
+13041_11,false_alarm,no_checkable_claim,"Placeholder line, not a statement"
+17255_1,false_alarm,paraphrase,"Source: gross motor skills, running and pouring"
+16455_2,false_alarm,not_in_source,The LLM's own guess from the phone line's time zone
+14368_1,false_alarm,not_in_source,"Source names ears and eyes, not the tail"
+15729_2,false_alarm,not_in_source,Source never says the last number wins
+16797_3,false_alarm,paraphrase,Source: a natural nasal decongestant
+16358_2,false_alarm,no_checkable_claim,General advice
+14715_28,false_alarm,no_checkable_claim,General advice
+12601_1,false_alarm,paraphrase,Source names both origins and both saints
+15465_6,false_alarm,not_in_source,Waiting for the request to be processed is not in the source
+14135_5,false_alarm,no_checkable_claim,"Heading, not a statement"
+14288_0,false_alarm,paraphrase,Source: IRS2Go is available from the Apple App Store
+14052_6,false_alarm,evidence_not_retrieved,Exact match in a chunk that M5 was not given
