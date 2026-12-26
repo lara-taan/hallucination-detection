@@ -9,6 +9,7 @@ paths:
   raw_data: data/raw              # downloaded RAGTruth files (not committed)
   processed_data: data/processed  # cleaned, split data (not committed)
   cache: data/cache               # embeddings and NLI scores (not committed)
+  models: models                  # fine-tuned model from Colab (not committed)
   results: results                # metrics and figures (committed)
 
 # Dataset: RAGTruth (English), pinned to one commit so results stay reproducible.

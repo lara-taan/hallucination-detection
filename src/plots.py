@@ -6,7 +6,9 @@ from sklearn.metrics import precision_recall_curve
 from src.evaluation import to_answer_level
 
 # Colour-blind-safe colours, always used in this order.
-BLUE, ORANGE, AQUA, YELLOW = "#257de0", "#f47230", "#00b894", "#f2a600"
+BLUE, ORANGE, AQUA, YELLOW, MAGENTA = "#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac"
+# Each method keeps its colour in every figure.
+METHOD_COLORS = {"M1": BLUE, "M2": ORANGE, "M3": AQUA, "M4": YELLOW, "M5": MAGENTA}
 INK, MUTED, GRID, BASELINE = "#191919", "#666666", "#e7e7e7", "#c2c2c2"
 
 
@@ -78,8 +80,8 @@ def plot_precision_recall(sentences, methods):
     on each curve is the chosen threshold.
     """
     figure, axes = plt.subplots(1, 2, figsize=(9, 3.8), layout="constrained", sharey=True)
-    colors = (BLUE, ORANGE, AQUA, YELLOW)
-    for (name, (scores, report)), color in zip(methods.items(), colors, strict=False):
+    for name, (scores, report) in methods.items():
+        color = METHOD_COLORS[name]
         answers = to_answer_level(sentences, scores)
         data = {
             "sentence": (sentences["label"], scores),
@@ -104,6 +106,30 @@ def plot_precision_recall(sentences, methods):
         ax.legend(loc="upper right")
         ax.grid()
     axes[0].set_ylabel("precision")
+    return figure
+
+
+def plot_training_curves(histories):
+    """Draw loss and validation PR-AUC by epoch, one colour per learning rate.
+
+    Training loss falling while validation loss rises is the sign of overfitting.
+    Epoch 0 is the model before fine-tuning.
+    """
+    figure, (loss_ax, score_ax) = plt.subplots(1, 2, figsize=(9, 3.6), layout="constrained")
+    for (rate, history), color in zip(histories.items(), (BLUE, ORANGE), strict=True):
+        epochs = [row["epoch"] for row in history]
+        trained = history[1:]  # there is no training loss before training
+        loss_ax.plot(epochs[1:], [row["train_loss"] for row in trained], "o--",
+                     color=color, label=f"train, learning rate {rate}")
+        loss_ax.plot(epochs, [row["validation_loss"] for row in history], "o-",
+                     color=color, label=f"validation, learning rate {rate}")
+        scores = [row["pr_auc"] for row in history]
+        score_ax.plot(epochs, scores, "o-", color=color, label=f"learning rate {rate}")
+    loss_ax.set(title="Loss", xlabel="epoch")
+    score_ax.set(title="Sentence PR-AUC (validation)", xlabel="epoch")
+    for ax in (loss_ax, score_ax):
+        ax.grid()
+        ax.legend()
     return figure
 
 
