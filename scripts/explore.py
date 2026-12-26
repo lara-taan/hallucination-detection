@@ -101,6 +101,7 @@ def label_types(answers):
 
 
 def plot_class_balance(balance):
+    """Show how rare hallucinated answers and unsupported sentences are, per split."""
     figure, axes = plt.subplots(1, 2, figsize=(9, 2), layout="constrained")
     names = [name.capitalize() for name in balance.index]
     horizontal_bars(
@@ -114,6 +115,7 @@ def plot_class_balance(balance):
 
 
 def plot_lengths(answers, sentences, passage_lengths):
+    """Show how long passages, answers and sentences are, in words."""
     figure, axes = plt.subplots(1, 3, figsize=(11, 3), layout="constrained")
     histogram(axes[0], passage_lengths, range(0, 221, 10), "Source passages", "words")
     histogram(axes[1], answers["words"], range(0, 401, 20), "Answers", "words")
@@ -123,6 +125,7 @@ def plot_lengths(answers, sentences, passage_lengths):
 
 
 def plot_per_model(models):
+    """Compare the hallucination rates of the LLMs that wrote the answers."""
     figure, axes = plt.subplots(1, 2, figsize=(10, 3.2), layout="constrained", sharey=True)
     horizontal_bars(
         axes[0], models.index, models["hallucinated_answers_pct"],
@@ -137,6 +140,7 @@ def plot_per_model(models):
 
 
 def plot_label_types(types):
+    """Count the marked spans of each type, and those that are true in reality."""
     figure, ax = plt.subplots(figsize=(8, 2.6), layout="constrained")
     style = {"height": 0.5, "edgecolor": "white", "linewidth": 1.5}
     ax.barh(types.index, types["not_known_true"], color=BLUE, label="Other spans", **style)

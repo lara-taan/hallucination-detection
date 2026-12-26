@@ -3,13 +3,14 @@
 Dataset
 -------
 Source:   https://github.com/ParticleMedia/RAGTruth
-Paper:    Wu et al., "RAGTruth: A Hallucination Corpus for Developing
-          Trustworthy Retrieval-Augmented Language Models", arXiv:2401.00396
+Paper:    Niu et al., "RAGTruth: A Hallucination Corpus for Developing
+          Trustworthy Retrieval-Augmented Language Models", ACL 2024
 Language: English
 Task:     detecting hallucinated spans in LLM answers based on source documents
 Records:  17,790 responses over 2,965 sources (checked by scripts/check_data.py)
 Labels:   human-annotated character spans, each with a hallucination type
-Licence:  see data/raw/LICENSE, downloaded with the data
+Licence:  MIT (data/raw/LICENSE, downloaded with the data). The QA passages come from
+          MS MARCO, which is intended for non-commercial research only
 
 Run from the project root:  python -m scripts.download_data
 """
