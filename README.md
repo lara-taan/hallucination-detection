@@ -3,6 +3,9 @@
 **Finds the sentences in an AI-generated answer that its source document does not support, and
 shows the passage to check.** It runs on an ordinary laptop, without a GPU or a paid API.
 
+**[Try the demo online](https://hallucination-detection-nli.streamlit.app)**. If the app is asleep, wake it with the button on the page; it may then
+take a few minutes to start.
+
 An AI assistant can read a document and still add things that the document never says. This
 project compares six ways to catch those sentences, from simple word overlap to a fine-tuned
 Transformer. Results on 5,612 sentences from 875 answers that were never used for training or
@@ -81,7 +84,8 @@ Real sentences from the test set. [More examples](results/error_examples.md), wi
 
 ## Try the demo
 
-You need Python 3.11.
+Use it [online](https://hallucination-detection-nli.streamlit.app), or run it on your own computer, where your texts stay private. You need
+Python 3.11.
 
 ```bash
 git clone https://github.com/lara-taan/hallucination-detection.git
@@ -314,7 +318,7 @@ model was not retrained.
 
 ```
 app.py          Demo for this computer (Gradio)
-online/         Same demo for Streamlit Community Cloud
+online/         Online demo (Streamlit Community Cloud)
 config.yaml     Seed, paths, model versions and settings
 src/            Data, features, models, detector and metrics
 scripts/        One script per step of the experiments
