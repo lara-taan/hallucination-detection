@@ -46,8 +46,7 @@ tuning and scored once.
 F1 balances precision (the share of alerts that are right) and recall (the share of unsupported
 sentences found). PR-AUC and AUROC measure how well a method ranks sentences by risk.
 
-<details>
-<summary><b>Full table: precision, recall, 95% intervals and whole-answer scores</b></summary>
+### Full table: precision, recall, 95% intervals and whole-answer scores
 
 The first five columns score single sentences and the last two whole answers. An answer gets the
 score of its most suspicious sentence.
@@ -60,8 +59,6 @@ score of its most suspicious sentence.
 | M3 Pretrained NLI | 0.189 | 0.482 | 0.272 (0.22–0.32) | 0.170 | 0.785 | 0.413 (0.36–0.46) | 0.756 |
 | M4 M1 to M3 combined | 0.362 | 0.645 | 0.464 (0.39–0.53) | 0.392 | 0.877 | 0.531 (0.46–0.59) | 0.845 |
 | **M5 Fine-tuned NLI** | **0.488** | **0.603** | **0.539 (0.46–0.61)** | **0.513** | **0.907** | **0.605 (0.53–0.67)** | **0.884** |
-
-</details>
 
 ## Key findings
 
@@ -161,19 +158,16 @@ python app.py
 
 Then open <http://127.0.0.1:7860>. The first start downloads the three models, about 680 MB in total.
 
-<details>
-<summary><b>Platform notes</b></summary>
+The fine-tuned model is published on the [Hugging Face Hub](https://huggingface.co/larataan/hallucination-detection-nli). Please use it only for
+non-commercial research, because its training passages come from MS MARCO (see
+[Dataset](#dataset)).
+
+### Platform notes
 
 - **Tested on** Windows 10. The online demo runs the same detector on Linux. macOS was not tested.
 - **Linux without a GPU:** run this before installing `requirements.txt`, to get the smaller CPU
   build of PyTorch: `python -m pip install torch==2.16.0 --index-url https://download.pytorch.org/whl/cpu`
 - **Intel Macs:** PyTorch 2.16.0 has no build for them, so use the online demo or another computer.
-
-</details>
-
-The fine-tuned model is published on the [Hugging Face Hub](https://huggingface.co/larataan/hallucination-detection-nli). Please use it only for
-non-commercial research, because its training passages come from MS MARCO (see
-[Dataset](#dataset)).
 
 ## Dataset
 
@@ -200,16 +194,13 @@ Summary data serves only as a test on another task.
   [MS MARCO](https://microsoft.github.io/msmarco/), which is intended for non-commercial research
   only, so check those terms before reusing the data or a model trained on it.
 
-<details>
-<summary><b>Download, cleaning and chunking</b></summary>
+### Download, cleaning and chunking
 
 - **Download.** `python -m scripts.download_data` fetches one fixed version and verifies its
   checksums. The [notebook](notebooks/analysis.ipynb) explores the data.
 - **Cleaning.** 167 refused or cut-off answers were removed from the QA data, using the dataset's
   own quality labels. The official test questions were kept.
 - **Chunks.** The longest chunk has 195 tokens, below the 256-token limit of the embedding model.
-
-</details>
 
 ## Evaluation in detail
 
@@ -218,15 +209,11 @@ All settings and thresholds were chosen on validation and
 come from 1,000 bootstrap samples of whole questions. M5's F1 fell from 0.593 on validation to
 0.539 on test, partly because the test set has fewer unsupported sentences to find.
 
-<details>
-<summary><b>Precision-recall curves on the test set</b></summary>
+### Precision-recall curves on the test set
 
 ![Precision-recall curves on the test set](results/figures/test_precision_recall.png)
 
-</details>
-
-<details>
-<summary><b>Confusion matrices, accuracy and macro-F1 on the test set</b></summary>
+### Confusion matrices, accuracy and macro-F1 on the test set
 
 "Found" and "Missed" count unsupported sentences (or hallucinated answers). "False alarms" and
 "Correctly passed" count the supported ones. Macro-F1 is the average F1 of the two classes.
@@ -253,10 +240,7 @@ come from 1,000 bootstrap samples of whole questions. M5's F1 fell from 0.593 on
 | M4 M1 to M3 combined | 136 | 24 | 216 | 499 | 0.726 | 0.669 |
 | **M5 Fine-tuned NLI** | **125** | **35** | **128** | **587** | **0.814** | **0.742** |
 
-</details>
-
-<details>
-<summary><b>Ablation, chunk settings and learning rates (validation)</b></summary>
+### Ablation, chunk settings and learning rates (validation)
 
 **M4 without one feature group.** The two simple phrase flags help more than the NLI model:
 
@@ -285,8 +269,6 @@ come from 1,000 bootstrap samples of whole questions. M5's F1 fell from 0.593 on
 Validation loss rises after the first epoch, a sign of overfitting, so the best checkpoint is kept
 rather than the last ([training curves](results/figures/m5_training_curves.png)).
 
-</details>
-
 ### Where M5 goes wrong
 
 On the test set, M5 missed 144 unsupported sentences and raised 230 false alarms. Reading a random
@@ -296,8 +278,7 @@ On the test set, M5 missed 144 unsupported sentences and raised 230 false alarms
 - **It never sees passage numbers,** so it cannot notice a fact credited to the wrong passage.
 - **Some labels are debatable,** in both directions. The scores above keep every label as it is.
 
-<details>
-<summary><b>Error categories and their counts</b></summary>
+#### Error categories and their counts
 
 | Missed (30 read) | Count | | False alarms (30 read) | Count |
 |---|---|---|---|---|
@@ -313,8 +294,6 @@ The categories are judgements made in a single pass, so another reader may disag
 [The notes](annotations/README.md) define each one. M5's results by hallucination type and by the
 LLM that wrote the answer are in [this chart](results/figures/m5_errors_by_group.png).
 
-</details>
-
 ### Can its confidence be trusted?
 
 M5's raw scores were too high, so they are corrected on validation data (Platt scaling). On the test
@@ -325,12 +304,7 @@ If a person reviews the 10% least certain sentences, the share of wrong verdicts
 falls from 6.7% to 2.5%. Review mostly removes false alarms: even at 20%, the reviewer sees only
 71 of the 144 missed sentences.
 
-<details>
-<summary><b>Chart: errors left after human review</b></summary>
-
 ![Error rate as more sentences are reviewed by a person](results/figures/human_review.png)
-
-</details>
 
 ### Does it work on another task?
 
@@ -340,8 +314,7 @@ Two likely reasons are longer sources, of which it reads only three chunks, and 
 Its probabilities do not transfer either: it predicts an average risk of 10.3%, but the real rate is
 5.2%.
 
-<details>
-<summary><b>All methods on questions and on summaries (sentence level)</b></summary>
+#### All methods on questions and on summaries (sentence level)
 
 | Method | AUROC, QA | AUROC, Summary | Change (95% CI) | F1, QA | F1, Summary |
 |---|---|---|---|---|---|
@@ -351,16 +324,16 @@ Its probabilities do not transfer either: it predicts an average risk of 10.3%, 
 | M4 M1 to M3 combined | 0.877 | 0.761 | −0.116 (−0.163 to −0.068) | 0.464 | 0.226 |
 | **M5 Fine-tuned NLI** | **0.907** | **0.802** | **−0.105 (−0.155 to −0.051)** | **0.539** | **0.307** |
 
-</details>
-
 ## Reproduce the experiments
 
 Every step reads its settings from [config.yaml](config.yaml), where the random seed is 42. Results
 go to `results/`. All steps run on a CPU except the fine-tuning. Activate the environment first:
 `.\.venv\Scripts\Activate.ps1` in PowerShell, or `source .venv/bin/activate` on macOS and Linux.
 
-<details>
-<summary><b>Commands for every step</b></summary>
+Run the tests with `python -m pytest`. Some of them check the numbers in this README against
+`results/`.
+
+### Commands for every step
 
 ```bash
 # 1. Data (fast)
@@ -397,10 +370,7 @@ python -m scripts.run_generalisation
 Interrupted runs resume where they stopped. `python -m scripts.plot_comparison` redraws the
 comparison chart from the saved results.
 
-</details>
-
-<details>
-<summary><b>Configuration and hardware</b></summary>
+### Configuration and hardware
 
 - **M1:** logistic regression with C = 10. **M4:** C = 0.01, trained on 228 random training
   questions, because scoring all of them with NLI would take hours on a CPU.
@@ -417,11 +387,6 @@ comparison chart from the saved results.
 A new fine-tuning run may give slightly different numbers. A small bug made the original run stop
 half an epoch early, after its score had stopped improving. It is fixed in the notebook, but the
 model was not retrained.
-
-</details>
-
-Run the tests with `python -m pytest`. Some of them check the numbers in this README against
-`results/`.
 
 ## Project structure
 
