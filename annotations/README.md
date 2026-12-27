@@ -1,8 +1,8 @@
-# Hand-assigned error categories
+# Error categories
 
-These files hold judgements, not model output. An AI assistant (Claude) read each
-sentence next to its source document and assigned one category. Another reader may
-disagree on some of them.
+These files hold judgements, not measurements. Each sentence was read next to its source
+document and given one category, in a single pass. Another reader may disagree on some of
+them.
 
 - `error_categories.csv`: a random sample of 30 missed and 30 falsely flagged test sentences
 - `missed_contradictions.csv`: every contradiction that M5 missed on test

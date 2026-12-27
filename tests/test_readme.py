@@ -68,7 +68,13 @@ def facts():
     m = {name: scores["sentence"] for name, scores in test["methods"].items()}
     cm, by_type = m["M5"]["confusion_matrix"], errors["sentences_by_type"]
     alerts, unsupported = cm["tp"] + cm["fp"], cm["tp"] + cm["fn"]
+    train, ece = data["qa"]["splits"]["train"], confidence["methods"]["M5"]
     yield f"{test['sentences']:,} sentences from {test['answers']} answers"
+    # The key results at the top: M5, then the baseline.
+    yield (f"| {m['M5']['f1']:.3f} | {m['M5']['auroc']:.3f} | {train['sentences']:,} sentences | "
+           f"{ece['before']['ece']:.3f} → {ece['after']['ece']:.3f} |")
+    yield (f"| Word-overlap baseline: {m['M1']['f1']:.3f} | "
+           f"Word-overlap baseline: {m['M1']['auroc']:.3f} | from {train['sources']} questions |")
     yield (f"finds {cm['tp']} of the {unsupported} unsupported sentences, and "
            f"{cm['tp'] / alerts:.0%} of its {alerts} alerts are right")
     yield f"from {m['M3']['pr_auc']:.3f} to {m['M5']['pr_auc']:.3f}"
@@ -110,6 +116,9 @@ def facts():
         yield f"| {float(rate):.5f} | {best['pr_auc']:.3f} | {best['epoch']:.0f} |"
 
     generalised = summary["methods"]["M5"]["sentence"]["confusion_matrix"]
+    on_summaries = summary["methods"]["M5"]["sentence"]
+    yield f"AUROC falls from {m['M5']['auroc']:.3f} to {on_summaries['auroc']:.3f}"
+    yield f"M5's F1 falls to {on_summaries['f1']:.3f}"
     yield (f"{generalised['tp']} of {generalised['tp'] + generalised['fn']} unsupported "
            "summary sentences")
     calibrated = summary["m5_calibrated"]
@@ -160,7 +169,7 @@ def table_rows(heading):
 
 
 @pytest.mark.parametrize("heading, expected", [
-    ("# LLM Hallucination Detection", main_table),
+    ("## Model comparison", main_table),
     ("**Sentences:**", lambda: confusion_table("sentence")),
     ("**Whole answers:**", lambda: confusion_table("answer")),
     ("### Does it work on another task?", generalisation_table),
@@ -172,6 +181,15 @@ def test_tables_match_the_results(heading, expected):
 @pytest.mark.parametrize("fact", list(facts()))
 def test_numbers_match_the_results(fact):
     assert fact in readme_text()
+
+
+def test_section_links_match_a_heading():
+    """GitHub turns "## How it works" into the anchor #how-it-works."""
+    text = README.read_text(encoding="utf-8")
+    headings = re.findall(r"^#+ (.+)$", re.sub(r"```.*?```", "", text, flags=re.S), flags=re.M)
+    anchors = {re.sub(r"[^\w\- ]", "", heading.lower()).replace(" ", "-") for heading in headings}
+    links = re.findall(r"\]\(#([^)]+)\)", text)
+    assert links and set(links) <= anchors
 
 
 def test_local_links_and_images_exist():

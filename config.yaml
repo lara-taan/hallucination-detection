@@ -75,4 +75,4 @@ m5:
 
 evaluation:
   bootstrap_samples: 1000
-  error_sample_size: 30      # missed and falsely flagged sentences read by hand, each
+  error_sample_size: 30      # missed and falsely flagged sentences read, each

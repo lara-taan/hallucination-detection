@@ -79,5 +79,3 @@ so do not rely on the difference between "neutral" and "contradiction".
 The original model is released under Apache 2.0 and RAGTruth under MIT. The training passages come
 from MS MARCO, which is intended for non-commercial research only, so please use this model only for
 non-commercial research.
-
-This model was built with substantial help from an AI assistant, Claude (Anthropic).
