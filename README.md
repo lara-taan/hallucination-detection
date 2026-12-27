@@ -84,7 +84,7 @@ Real sentences from the test set. [More examples](results/error_examples.md), wi
 You need Python 3.11.
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/lara-taan/hallucination-detection.git
 cd hallucination-detection
 python -m venv .venv
 .venv\Scripts\activate            # Windows; on macOS or Linux: source .venv/bin/activate
@@ -96,10 +96,10 @@ Then open <http://127.0.0.1:7860>. The first start downloads the two public mode
 MB. The page runs only on your computer, and the texts you paste are not kept.
 
 > [!IMPORTANT]
-> The demo also needs the fine-tuned weights of M5 in `models/m5/model/`. They are too large for
-> Git and **are not published yet**. Until then, they can be recreated with
-> [the Colab notebook](notebooks/finetune_colab.ipynb), as described
-> [below](#reproduce-the-experiments).
+> The demo also needs the fine-tuned weights of M5 (283 MB), which are too large for Git and **not
+> published yet**. Until they are, you can train your own copy on a free Colab GPU: follow steps 1
+> and 3 of [Reproduce the experiments](#reproduce-the-experiments). Its results may differ slightly.
+> Methods M1 to M4 can be run on validation without these weights.
 
 ## Dataset
 
@@ -322,6 +322,8 @@ scripts/        One script per step of the experiments
 notebooks/      Data exploration and Colab fine-tuning
 tests/          Labels, split leakage, metrics, demo and README numbers
 annotations/    Error categories assigned by reading
+examples/       Texts used in the demo
+docs/           Demo screenshot
 results/        Metrics (JSON), example predictions and figures
 ```
 
