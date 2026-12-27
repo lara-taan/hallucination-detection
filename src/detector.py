@@ -1,5 +1,6 @@
 """Check any answer against any document with the final detector (M5)."""
 
+import warnings
 from tempfile import TemporaryDirectory
 
 import numpy as np
@@ -22,9 +23,11 @@ class Detector:
         weights = config["paths"]["models"] / "m5" / "model" / "model.safetensors"
         if not weights.exists():
             raise FileNotFoundError(f"The fine-tuned model is missing: {weights}")
-        if file_sha256(weights) != self.settings["weights_sha256"]:
-            raise ValueError(f"Not the model used in the experiments: {weights}")
-        self.models = NeuralModels(config, self.settings["weights_sha256"])
+        fingerprint = file_sha256(weights)
+        if fingerprint != self.settings["weights_sha256"]:
+            # A retrained model works too, but the thresholds were chosen for the original.
+            warnings.warn("Not the model used in the experiments: results may differ.")
+        self.models = NeuralModels(config, fingerprint)
         self.calibrator = PlattCalibrator(
             confidence["methods"]["M5"]["slope"], confidence["methods"]["M5"]["intercept"]
         )

@@ -41,6 +41,19 @@ def detector(tmp_path):
     return detector
 
 
+def test_missing_weights_are_reported_and_retrained_ones_accepted(tmp_path):
+    config = {"paths": {"models": tmp_path, "cache": tmp_path},
+              "models": {"nli": {"max_tokens": 512}}}
+    frozen = {"M5": {"weights_sha256": "original"}}
+    confidence = {"methods": {"M5": {"slope": 1, "intercept": 0}}}
+    with pytest.raises(FileNotFoundError, match="model is missing"):
+        Detector(config, frozen, confidence)
+    (tmp_path / "m5" / "model").mkdir(parents=True)
+    (tmp_path / "m5" / "model" / "model.safetensors").write_bytes(b"retrained")
+    with pytest.warns(UserWarning, match="results may differ"):
+        Detector(config, frozen, confidence)
+
+
 def test_analyse_gives_verdict_probability_and_evidence(detector):
     answer = "Cats sleep. Dogs drink tea."
     table, suspicious = detector.analyse("passage 1:Cats sleep.\n\npassage 2:Dogs run.", answer)
