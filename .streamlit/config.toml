@@ -1,0 +1,3 @@
+# Online demo: no usage statistics are sent.
+[browser]
+gatherUsageStats = false

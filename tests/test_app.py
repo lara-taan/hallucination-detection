@@ -4,10 +4,10 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from app import render
 from src.config import PROJECT_ROOT
 from src.confidence import PlattCalibrator
 from src.detector import MODEL_FILES, Detector, find_weights
+from src.page import render
 
 
 class FakeModels:

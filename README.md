@@ -313,7 +313,8 @@ model was not retrained.
 ## Project structure
 
 ```
-app.py          Demo (Gradio)
+app.py          Demo for this computer (Gradio)
+online/         Same demo for Streamlit Community Cloud
 config.yaml     Seed, paths, model versions and settings
 src/            Data, features, models, detector and metrics
 scripts/        One script per step of the experiments

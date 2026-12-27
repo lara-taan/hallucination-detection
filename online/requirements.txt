@@ -1,0 +1,13 @@
+# Packages of the online demo: the same versions as in the main requirements.txt, but
+# with the CPU build of PyTorch, which is much smaller.
+--extra-index-url https://download.pytorch.org/whl/cpu
+numpy==2.4.6
+pandas==3.1.2
+PyYAML==6.0.5
+scikit-learn==1.9.1
+scipy==1.17.1
+sentence-transformers==6.3.0
+streamlit==1.69.0
+tokenizers==0.23.3
+torch==2.16.0+cpu
+transformers==5.27.1
