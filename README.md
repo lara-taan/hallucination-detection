@@ -92,14 +92,12 @@ pip install -r requirements.txt
 python app.py
 ```
 
-Then open <http://127.0.0.1:7860>. The first start downloads the two public models, a few hundred
-MB. The page runs only on your computer, and the texts you paste are not kept.
+Then open <http://127.0.0.1:7860>. The first start downloads the three models, about 680 MB in
+total. The page runs only on your computer, and the texts you paste are not kept.
 
-> [!IMPORTANT]
-> The demo also needs the fine-tuned weights of M5 (283 MB), which are too large for Git and **not
-> published yet**. Until they are, you can train your own copy on a free Colab GPU: follow steps 1
-> and 3 of [Reproduce the experiments](#reproduce-the-experiments). Its results may differ slightly.
-> Methods M1 to M4 can be run on validation without these weights.
+The fine-tuned model (M5) is published on the
+[Hugging Face Hub](https://huggingface.co/larataan/hallucination-detection-nli). Please use it only
+for non-commercial research, because its training passages come from MS MARCO.
 
 ## Dataset
 
@@ -323,7 +321,7 @@ notebooks/      Data exploration and Colab fine-tuning
 tests/          Labels, split leakage, metrics, demo and README numbers
 annotations/    Error categories assigned by reading
 examples/       Texts used in the demo
-docs/           Demo screenshot
+docs/           Demo screenshot and model description
 results/        Metrics (JSON), example predictions and figures
 ```
 

@@ -7,7 +7,7 @@ import pytest
 from app import render
 from src.config import PROJECT_ROOT
 from src.confidence import PlattCalibrator
-from src.detector import Detector
+from src.detector import MODEL_FILES, Detector, find_weights
 
 
 class FakeModels:
@@ -41,17 +41,38 @@ def detector(tmp_path):
     return detector
 
 
-def test_missing_weights_are_reported_and_retrained_ones_accepted(tmp_path):
+def test_published_weights_are_downloaded_only_when_missing(tmp_path, monkeypatch):
+    calls = []
+
+    def fake_download(name, revision, local_dir, allow_patterns):
+        calls.append((name, revision))
+        local_dir.mkdir(parents=True)
+        for file in allow_patterns:
+            (local_dir / file).write_bytes(b"published")
+
+    monkeypatch.setattr("src.detector.snapshot_download", fake_download)
+    config = {"paths": {"models": tmp_path},
+              "models": {"fine_tuned": {"name": "someone/model", "revision": "abc"}}}
+    weights = find_weights(config)
+    assert weights.read_bytes() == b"published"
+    weights.write_bytes(b"retrained")
+    assert find_weights(config).read_bytes() == b"retrained"  # kept, not replaced
+    assert calls == [("someone/model", "abc")]
+    (weights.parent / "config.json").unlink()
+    with pytest.raises(FileNotFoundError, match="model files are missing"):
+        find_weights(config)
+
+
+def test_a_retrained_model_is_accepted_with_a_warning(tmp_path):
     config = {"paths": {"models": tmp_path, "cache": tmp_path},
               "models": {"nli": {"max_tokens": 512}}}
-    frozen = {"M5": {"weights_sha256": "original"}}
+    folder = tmp_path / "m5" / "model"
+    folder.mkdir(parents=True)
+    for file in MODEL_FILES:
+        (folder / file).write_bytes(b"retrained")
     confidence = {"methods": {"M5": {"slope": 1, "intercept": 0}}}
-    with pytest.raises(FileNotFoundError, match="model is missing"):
-        Detector(config, frozen, confidence)
-    (tmp_path / "m5" / "model").mkdir(parents=True)
-    (tmp_path / "m5" / "model" / "model.safetensors").write_bytes(b"retrained")
     with pytest.warns(UserWarning, match="results may differ"):
-        Detector(config, frozen, confidence)
+        Detector(config, {"M5": {"weights_sha256": "original"}}, confidence)
 
 
 def test_analyse_gives_verdict_probability_and_evidence(detector):

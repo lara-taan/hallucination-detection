@@ -42,6 +42,9 @@ models:
     name: cross-encoder/nli-deberta-v3-xsmall
     revision: a150876415327c80daeff35ca6f68f5ed8cf5c24
     max_tokens: 512
+  fine_tuned:                # M5, downloaded by the demo if models/m5/model is empty
+    name: larataan/hallucination-detection-nli
+    revision: f882951b034298fd89baed4994138997fcc8db50
 
 # M1: values tried for the logistic regression's regularisation strength.
 m1:

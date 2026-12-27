@@ -5,11 +5,33 @@ from tempfile import TemporaryDirectory
 
 import numpy as np
 import pandas as pd
+from huggingface_hub import snapshot_download
 
 from src.confidence import PlattCalibrator, best_evidence
 from src.data import chunk_source
 from src.pipeline import NeuralModels, file_sha256
 from src.text import split_sentences
+
+
+MODEL_FILES = ("config.json", "model.safetensors", "tokenizer.json", "tokenizer_config.json")
+
+
+def find_weights(config):
+    """Return the path of M5's weights, downloading the published model if needed.
+
+    A model that is already in the folder, such as a retrained one, is never replaced.
+    """
+    folder = config["paths"]["models"] / "m5" / "model"
+    if not all((folder / name).exists() for name in MODEL_FILES):
+        if (folder / "model.safetensors").exists():
+            raise FileNotFoundError(f"Some model files are missing in {folder}")
+        published = config["models"]["fine_tuned"]
+        print(f"Downloading the fine-tuned model (292 MB) from {published['name']}...")
+        snapshot_download(
+            published["name"], revision=published["revision"], local_dir=folder,
+            allow_patterns=list(MODEL_FILES),
+        )
+    return folder / "model.safetensors"
 
 
 class Detector:
@@ -20,10 +42,7 @@ class Detector:
 
     def __init__(self, config, frozen, confidence):
         self.settings = frozen["M5"]
-        weights = config["paths"]["models"] / "m5" / "model" / "model.safetensors"
-        if not weights.exists():
-            raise FileNotFoundError(f"The fine-tuned model is missing: {weights}")
-        fingerprint = file_sha256(weights)
+        fingerprint = file_sha256(find_weights(config))
         if fingerprint != self.settings["weights_sha256"]:
             # A retrained model works too, but the thresholds were chosen for the original.
             warnings.warn("Not the model used in the experiments: results may differ.")
